@@ -196,6 +196,13 @@ tailwind.config = {
     </div>
   </div>
 
+
+  <div class="max-w-5xl mx-auto px-4 mt-2 mb-2 flex justify-end">
+    <button onclick="hardRefresh()" class="btn-back" title="रीफ्रेश करें">
+      🔄 Refresh
+    </button>
+  </div>
+
 <div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
   <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
     <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#eaf1ff,#dfe9ff); border:1px solid #d6e2ff;">
@@ -629,6 +636,53 @@ function exitQuiz() {
     <div id="subj-content" class="space-y-4"></div>
   </div>
 </div>
+
+
+<div id="ptr-indicator" style="position:fixed;top:0;left:0;right:0;height:0;background:#0b5cff;color:#fff;text-align:center;font-weight:bold;overflow:hidden;transition:height .15s ease;z-index:9999;display:flex;align-items:center;justify-content:center;">
+  <span id="ptr-text">खींचें रीफ्रेश के लिए ↻</span>
+</div>
+<script>
+function hardRefresh() {
+    // hard reload ताकि cache न पकड़े
+    location.reload(true);
+}
+
+// Pull-to-refresh (touch)
+let ptrStart = 0, ptrPulling = false;
+document.addEventListener('touchstart', function(e) {
+    if (window.scrollY === 0) {
+        ptrStart = e.touches[0].clientY;
+        ptrPulling = true;
+    } else {
+        ptrPulling = false;
+    }
+}, {passive: true});
+
+document.addEventListener('touchmove', function(e) {
+    if (!ptrPulling) return;
+    const diff = e.touches[0].clientY - ptrStart;
+    const ind = document.getElementById('ptr-indicator');
+    const txt = document.getElementById('ptr-text');
+    if (diff > 0 && diff < 220) {
+        ind.style.height = Math.min(diff, 100) + 'px';
+        txt.textContent = diff > 80 ? 'छोड़ें रीफ्रेश के लिए ↻' : 'खींचें रीफ्रेश के लिए ↻';
+    }
+}, {passive: true});
+
+document.addEventListener('touchend', function(e) {
+    if (!ptrPulling) return;
+    const ind = document.getElementById('ptr-indicator');
+    const h = parseInt(ind.style.height || '0', 10);
+    if (h > 80) {
+        ind.style.height = '100px';
+        document.getElementById('ptr-text').textContent = 'रीफ्रेश हो रहा है...';
+        setTimeout(() => location.reload(true), 300);
+    } else {
+        ind.style.height = '0px';
+    }
+    ptrPulling = false;
+});
+</script>
 
 </body>
 </html>
