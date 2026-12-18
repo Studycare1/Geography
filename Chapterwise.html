@@ -188,6 +188,14 @@ tailwind.config = {
 </div>
 
 <!-- ========== START SCREEN ========== -->
+
+  <div class="max-w-3xl mx-auto px-4 mt-2 mb-3">
+    <div class="inline-flex rounded-xl overflow-hidden border border-blue-200 shadow">
+      <button id="btn-aone" onclick="switchSource('aone')" class="px-4 py-2 text-sm font-bold bg-primary text-white">A One</button>
+      <button id="btn-tanu" onclick="switchSource('tanu')" class="px-4 py-2 text-sm font-bold bg-white text-primary">Tanu Classes</button>
+    </div>
+  </div>
+
 <div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
   <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
     <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#eaf1ff,#dfe9ff); border:1px solid #d6e2ff;">
@@ -274,7 +282,8 @@ tailwind.config = {
 
 <!-- ========== SCRIPT ========== -->
 <!-- Yahan humne geography.js ko link kiya hai -->
-<script src="geography.js"></script>
+<script src="aone.js"></script>
+<script src="tanu.js"></script>
 <script>
 const LETTERS = ['A','B','C','D'];
 let userName = "";
@@ -327,22 +336,32 @@ function showWelcome(name) {
     document.getElementById('welcome-message').classList.remove('hidden');
     document.getElementById('display-username').innerText = name;
 }
-document.addEventListener('DOMContentLoaded', () => {
-    localStorage.removeItem('studycare_username');
-    const savedForThisDevice = getSavedNameForDevice();
-    if (savedForThisDevice) {
-        userName = savedForThisDevice;
-        showWelcome(savedForThisDevice);
-    } else {
-        document.getElementById('name-input-container').classList.remove('hidden');
-        document.getElementById('welcome-message').classList.add('hidden');
-        const inp = document.getElementById('username');
-        if (inp) inp.value = '';
+
+// ---- Source switch: A One / Tanu Classes ----
+let currentSource = 'aone';
+function getActiveData() {
+    if (currentSource === 'tanu') {
+        return (typeof tanuData !== 'undefined') ? tanuData : {};
     }
+    return (typeof chapterData !== 'undefined') ? chapterData : {};
+}
+function switchSource(src) {
+    currentSource = src;
+    localStorage.setItem('geo_active_source', src);
+    document.getElementById('btn-aone').className = (src === 'aone')
+        ? 'px-4 py-2 text-sm font-bold bg-primary text-white'
+        : 'px-4 py-2 text-sm font-bold bg-white text-primary';
+    document.getElementById('btn-tanu').className = (src === 'tanu')
+        ? 'px-4 py-2 text-sm font-bold bg-primary text-white'
+        : 'px-4 py-2 text-sm font-bold bg-white text-primary';
+    renderChapterList();
+}
+function renderChapterList() {
     const listContainer = document.getElementById('chapters-list');
     let html = '';
-    for (const key in chapterData) {
-        const ch = chapterData[key];
+    const data = getActiveData();
+    for (const key in data) {
+        const ch = data[key];
         const qCount = ch.questions.length;
         const totalSec = qCount * 30;
         const mm = Math.floor(totalSec / 60);
@@ -361,7 +380,26 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
     listContainer.innerHTML = html;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    localStorage.removeItem('studycare_username');
+    const savedForThisDevice = (typeof getSavedNameForDevice === 'function') ? getSavedNameForDevice() : '';
+    if (savedForThisDevice) {
+        userName = savedForThisDevice;
+        document.getElementById('name-input-container').classList.add('hidden');
+        document.getElementById('welcome-message').classList.remove('hidden');
+        document.getElementById('display-username').innerText = savedForThisDevice;
+    }
+    const savedSource = localStorage.getItem('geo_active_source') || 'aone';
+    currentSource = savedSource;
+    if (savedSource === 'tanu') {
+        document.getElementById('btn-aone').className = 'px-4 py-2 text-sm font-bold bg-white text-primary';
+        document.getElementById('btn-tanu').className = 'px-4 py-2 text-sm font-bold bg-primary text-white';
+    }
+    renderChapterList();
 });
+
 
 
 function startChapter(ch) {
@@ -380,7 +418,7 @@ function startChapter(ch) {
     }
 
     currentChapter = ch;
-    const qs = chapterData[ch].questions;
+    const qs = getActiveData()[ch].questions;
     userAnswers = new Array(qs.length).fill(null);
     submitted = false;
 
@@ -392,7 +430,7 @@ function startChapter(ch) {
     document.getElementById('submit-btn').style.display = 'inline-flex';
     document.getElementById('submit-btn').disabled = false;
     document.getElementById('submit-btn').innerHTML = '<span class="text-xl">✅</span> Submit Test';
-    document.getElementById('current-chapter-title').innerText = chapterData[ch].title;
+    document.getElementById('current-chapter-title').innerText = getActiveData()[ch].title;
 
     renderQuestions();
     startTimer();
@@ -401,7 +439,7 @@ function startChapter(ch) {
 function renderQuestions() {
     const container = document.getElementById('all-questions-container');
     let html = '';
-    const qs = chapterData[currentChapter].questions;
+    const qs = getActiveData()[currentChapter].questions;
 
     qs.forEach((q, index) => {
         let optionsHTML = q.o.map((opt, i) => `
@@ -429,7 +467,7 @@ function selectOption(index, letter) {
 
 function updateProgress() {
     const done = userAnswers.filter(a => a !== null).length;
-    const total = chapterData[currentChapter].questions.length;
+    const total = getActiveData()[currentChapter].questions.length;
     const el = document.getElementById('progress');
     if(el) el.innerText = `(${done}/${total})`;
     const bar = document.getElementById('progress-bar');
@@ -474,7 +512,7 @@ function submitQuiz() {
     submitted = true;
 
     let score = 0, correct = 0, wrong = 0, skipped = 0;
-    const qs = chapterData[currentChapter].questions;
+    const qs = getActiveData()[currentChapter].questions;
     const total = qs.length;
 
     qs.forEach((q, i) => {
