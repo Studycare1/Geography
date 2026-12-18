@@ -553,10 +553,10 @@ function submitQuiz() {
         else if (ua === q.a) { score += 1; correct++; }
         else wrong++;
     });
-    
+
     const percentage = Math.round((score / total) * 100);
     const scoreDisp = document.getElementById('inline-score-display');
-    
+
     if(scoreDisp) {
         scoreDisp.classList.remove('hidden');
         document.getElementById('inline-score').innerText = score;
@@ -566,7 +566,7 @@ function submitQuiz() {
         document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
         document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
     }
-    
+
     qs.forEach((q, index) => {
         const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
         if(!card) return;
@@ -589,26 +589,16 @@ function submitQuiz() {
             }
         });
     });
-    
+
     const btn = document.getElementById('submit-btn');
     if(btn) { btn.innerText = "✅ Test Submitted"; btn.disabled = true; }
     setTimeout(() => { if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+    // Subjective questions (सिर्फ़ एक बार)
     const chObj = getActiveData()[currentChapter];
     if (chObj && chObj.subjective && chObj.subjective.length && !document.getElementById('inline-subjective')) {
         const subDiv = document.createElement('div');
         subDiv.id = 'inline-subjective';
-        subDiv.className = 'card p-6 mt-4';
-        subDiv.innerHTML = '<div class="pill-heading mb-3">📖 Subjective प्रश्न एवं उत्तर</div>' +
-            chObj.subjective.map((s,i)=>`<div class="border-l-4 border-primary pl-4 py-2 mt-3">
-                <div class="font-bold text-ink">प्रश्न ${i+1}: ${s.q}</div>
-                <div class="text-sm text-slate-700 mt-1"><b>उत्तर:</b> ${s.a}</div>
-            </div>`).join('');
-        if(scoreDisp) scoreDisp.after(subDiv);
-    }
-    // Subjective questions दिखाएँ
-    const chObj = getActiveData()[currentChapter];
-    if (chObj && chObj.subjective && chObj.subjective.length) {
-        const subDiv = document.createElement('div');
         subDiv.className = 'card p-6 mt-4';
         subDiv.innerHTML = '<div class="pill-heading mb-3">📖 Subjective प्रश्न एवं उत्तर</div>' +
             chObj.subjective.map((s,i)=>`<div class="border-l-4 border-primary pl-4 py-2 mt-3">
