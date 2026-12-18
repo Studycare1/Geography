@@ -356,6 +356,30 @@ function switchSource(src) {
         : 'px-4 py-2 text-sm font-bold bg-white text-primary';
     renderChapterList();
 }
+
+// ---- Subjective Questions ----
+function openSubjective(chKey) {
+    const data = getActiveData();
+    const ch = data[chKey];
+    if (!ch || !ch.subjective || !ch.subjective.length) {
+        alert("इस अध्याय में Subjective प्रश्न नहीं हैं।");
+        return;
+    }
+    document.getElementById('subj-title').innerText = ch.title + " — Subjective प्रश्न";
+    let html = '';
+    ch.subjective.forEach((s, i) => {
+        html += `<div class="border-l-4 border-primary pl-4 py-2">
+            <div class="font-bold text-ink">प्रश्न ${i+1}: ${s.q}</div>
+            <div class="text-sm text-slate-700 mt-1"><b>उत्तर:</b> ${s.a}</div>
+        </div>`;
+    });
+    document.getElementById('subj-content').innerHTML = html;
+    document.getElementById('subj-modal').classList.remove('hidden');
+}
+function closeSubjective() {
+    document.getElementById('subj-modal').classList.add('hidden');
+}
+
 function renderChapterList() {
     const listContainer = document.getElementById('chapters-list');
     let html = '';
@@ -368,15 +392,16 @@ function renderChapterList() {
         const ss = totalSec % 60;
         const timeStr = ss === 0 ? `${mm} Mins` : `${mm}m ${ss}s`;
         html += `
-            <button class="chapter-btn" onclick="startChapter('${key}')">
-                <div class="flex justify-between items-center">
-                    <div>
+            <div class="chapter-btn" style="cursor:default">
+                <div class="flex justify-between items-center gap-2">
+                    <div class="flex-1 cursor-pointer" onclick="startChapter('${key}')">
                         <h3 class="font-extrabold text-lg text-ink">${ch.title}</h3>
                         <p class="text-sm text-slate-500 font-medium">${qCount} Questions • ${timeStr}</p>
                     </div>
-                    <span class="text-primary font-black text-2xl">→</span>
+                    ${(ch.subjective && ch.subjective.length) ? `<button onclick="openSubjective('${key}')" class="text-xs font-bold px-3 py-2 rounded-lg bg-amber-100 text-amber-800 border border-amber-300">📖 Subjective</button>` : ''}
+                    <span class="text-primary font-black text-2xl cursor-pointer" onclick="startChapter('${key}')">→</span>
                 </div>
-            </button>
+            </div>
         `;
     }
     listContainer.innerHTML = html;
@@ -561,6 +586,30 @@ function submitQuiz() {
     const btn = document.getElementById('submit-btn');
     if(btn) { btn.innerText = "✅ Test Submitted"; btn.disabled = true; }
     setTimeout(() => { if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+    const chObj = getActiveData()[currentChapter];
+    if (chObj && chObj.subjective && chObj.subjective.length && !document.getElementById('inline-subjective')) {
+        const subDiv = document.createElement('div');
+        subDiv.id = 'inline-subjective';
+        subDiv.className = 'card p-6 mt-4';
+        subDiv.innerHTML = '<div class="pill-heading mb-3">📖 Subjective प्रश्न एवं उत्तर</div>' +
+            chObj.subjective.map((s,i)=>`<div class="border-l-4 border-primary pl-4 py-2 mt-3">
+                <div class="font-bold text-ink">प्रश्न ${i+1}: ${s.q}</div>
+                <div class="text-sm text-slate-700 mt-1"><b>उत्तर:</b> ${s.a}</div>
+            </div>`).join('');
+        if(scoreDisp) scoreDisp.after(subDiv);
+    }
+    // Subjective questions दिखाएँ
+    const chObj = getActiveData()[currentChapter];
+    if (chObj && chObj.subjective && chObj.subjective.length) {
+        const subDiv = document.createElement('div');
+        subDiv.className = 'card p-6 mt-4';
+        subDiv.innerHTML = '<div class="pill-heading mb-3">📖 Subjective प्रश्न एवं उत्तर</div>' +
+            chObj.subjective.map((s,i)=>`<div class="border-l-4 border-primary pl-4 py-2 mt-3">
+                <div class="font-bold text-ink">प्रश्न ${i+1}: ${s.q}</div>
+                <div class="text-sm text-slate-700 mt-1"><b>उत्तर:</b> ${s.a}</div>
+            </div>`).join('');
+        if(scoreDisp) scoreDisp.after(subDiv);
+    }
 }
 
 function exitQuiz() {
@@ -569,6 +618,18 @@ function exitQuiz() {
     document.getElementById('start-screen').classList.remove('hidden');
 }
 </script>
+
+<!-- Subjective Modal -->
+<div id="subj-modal" class="hidden fixed inset-0 z-50 bg-black/50 p-4 overflow-y-auto">
+  <div class="max-w-3xl mx-auto mt-10 card p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="font-extrabold text-lg text-primary" id="subj-title">Subjective प्रश्न</h3>
+      <button onclick="closeSubjective()" class="btn-back">✕ बंद करें</button>
+    </div>
+    <div id="subj-content" class="space-y-4"></div>
+  </div>
+</div>
+
 </body>
 </html>
  
