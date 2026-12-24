@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare · इतिहास XII फोरेंसिक क्विज़ 2027</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Poppins', 'sans-serif'] },
+        colors: {
+          primary: '#0ea5e9',
+          primaryDark: '#0284c7',
+          correct: '#10b981',
+          wrong: '#ef4444',
+          unattempted: '#94a3b8'
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.15), transparent 40%), linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); min-height: 100vh; }
+  .dark body { background: radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.3), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.2), transparent 40%), linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+  .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.8); }
+  .dark .glass { background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255,255,255,0.1); }
+  .option-radio { display: none; }
+  .option-radio:checked + .option-label { background-color: #e0f2fe; border-color: #0ea5e9; font-weight: 600; transform: scale(0.99); }
+  .dark .option-radio:checked + .option-label { background-color: #0c4a6e; border-color: #0ea5e9; }
+  .option-radio:checked + .option-label .letter-box { background-color: #0ea5e9; color: white; border-color: #0ea5e9; }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+  .hl { background: #fef08a; color: #854d0e; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-correct { background: #d1fae5; color: #065f46; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-wrong { background: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .dark .hl-correct { background: #064e3b; color: #d1fae5; }
+  .dark .hl-wrong { background: #7f1d1d; color: #fee2e2; }
+  .fingerprint-hash { font-family: monospace; font-size: 10px; background: #e2e8f0; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
+  .dark .fingerprint-hash { background: #334155; }
+  .option-correct { background-color: #d1fae5 !important; border-color: #10b981 !important; }
+  .dark .option-correct { background-color: #064e3b !important; border-color: #10b981 !important; }
+  .option-wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+  .dark .option-wrong { background-color: #7f1d1d !important; border-color: #ef4444 !important; }
+  .option-correct .letter-box { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+  .option-wrong .letter-box { background-color: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+  .review-question { animation: popIn 0.3s ease-out; }
+</style>
+</head>
+<body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
+
+<!-- Header -->
+<div class="text-center pt-6 pb-2 relative">
+  <button onclick="toggleDarkMode()" class="absolute right-4 top-6 text-2xl hover:scale-110 transition-transform">🌓</button>
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700 dark:text-gray-300">इतिहास : XII (BSEB मॉडल पेपर - 2027)</p>
+</div>
+
+<!-- START SCREEN -->
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-xl mb-6 border border-blue-200 dark:border-blue-800">
+    <h4 class="text-blue-700 dark:text-blue-400 font-bold mb-2">📝 परीक्षार्थियों के लिए निर्देश:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700 dark:text-gray-300">
+      <li>कुल वस्तुनिष्ठ प्रश्न: 100 (कोई 50 उत्तर दें) | <b>समय: 50 मिनट</b></li>
+      <li>खंड-ब: 30 लघु उत्तरीय (कोई 15) + 8 दीर्घ उत्तरीय (कोई 4)</li>
+      <li>गलत उत्तरों के लिए नेगेटिव मार्किंग नहीं।</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="अपना नाम लिखें">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">परीक्षा शुरू करें</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">इतिहास पेपर 2027 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">50:00</div>
+  </div>
+  
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">खंड-अ (वस्तुनिष्ठ)</button>
+    <button onclick="switchTab('short')" id="tab-short" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">खंड-ब (लघु उत्तरीय)</button>
+    <button onclick="switchTab('long')" id="tab-long" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">खंड-ब (दीर्घ उत्तरीय)</button>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  
+  <div id="short-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="short-ans-container" class="space-y-4"></div>
+  </div>
+  <div id="long-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="long-ans-container" class="space-y-4"></div>
+  </div>
+
+  <!-- SCORE DISPLAY -->
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-4">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center">
+      <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-2">📊 आपका परिणाम</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div>
+          <div class="text-4xl font-black text-primary" id="inline-score">0</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">स्कोर / 100</div>
+        </div>
+        <div class="w-px h-12 bg-gray-300 dark:bg-gray-600 hidden md:block"></div>
+        <div>
+          <div class="text-4xl font-black text-green-600 dark:text-green-400" id="inline-percentage">0%</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">प्रतिशत</div>
+        </div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center my-8">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">परीक्षा जमा करें</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="glass hidden max-w-4xl mx-auto my-6 p-6 rounded-2xl shadow-xl" id="result-screen">
+  <h2 class="text-2xl font-bold text-center mb-4 text-gray-800 dark:text-gray-100">परीक्षा परिणाम</h2>
+  <div class="text-center bg-white/70 dark:bg-gray-800/70 p-6 rounded-xl shadow-sm mb-6 border border-white dark:border-gray-700">
+    <h3 id="final-score" class="text-4xl font-bold text-primary mb-1">0</h3>
+    <p class="text-gray-600 dark:text-gray-400 mb-4">कुल वस्तुनिष्ठ स्कोर (50 में से)</p>
+    <div class="flex justify-center flex-wrap gap-4 font-bold text-sm md:text-base">
+      <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="stat-correct">✅ सही: 0</span>
+      <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="stat-wrong">❌ गलत: 0</span>
+      <span class="text-unattempted bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="stat-e">⚪ छोड़े: 0</span>
+    </div>
+    <p id="time-taken-display" class="mt-4 text-sm font-semibold text-gray-500 dark:text-gray-400"></p>
+  </div>
+  <h3 class="text-lg font-bold mb-3 text-center">वस्तुनिष्ठ समीक्षा</h3>
+  <div id="review-container" class="max-h-[500px] overflow-y-auto pr-2 space-y-3"></div>
+  <div class="text-center mt-6">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all" onclick="location.reload()">पुनः परीक्षा दें</button>
+  </div>
+</div>
+
+<!-- ADMIN SCREEN -->
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 एडमिन पैनल (फोरेंसिक मोड)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="नाम, IP, डिवाइस से खोजें..." class="px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600 outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">रिफ्रेश</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">CSV निर्यात</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">बाहर निकलें</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white dark:bg-gray-800">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white">
+        <tr>
+          <th class="p-3">दिनांक और समय</th>
+          <th class="p-3">घटना</th>
+          <th class="p-3">नाम</th>
+          <th class="p-3">स्कोर</th>
+          <th class="p-3">सही</th>
+          <th class="p-3">गलत</th>
+          <th class="p-3">क्लिक</th>
+          <th class="p-3">टैब स्विच</th>
+          <th class="p-3">डिवाइस मॉडल</th>
+        </tr>
+      </thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200 dark:divide-gray-700"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">उपयोगकर्ता फोरेंसिक</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database;
+window.firebaseRef = ref;
+window.firebasePush = push;
+window.firebaseRunTransaction = runTransaction;
+window.firebaseGet = get;
+
+// ============ टेलीग्राम नोटिफिकेशन ============
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; 
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';     
+
+async function sendTelegramNotification(message) {
+    if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+    try {
+        const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+        await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: message, parse_mode: 'HTML' })
+        });
+    } catch(e) { console.error("Telegram error", e); }
+}
+
+// ============ 100 वस्तुनिष्ठ प्रश्न (इतिहास 2027) ============
+const questions = [
+    {id:1, q:"शोर्तुग़ाई नामक हड़प्पा स्थल कहाँ स्थित है?", o:["राजस्थान","अफ़ग़ानिस्तान","ईरान","पाकिस्तान"], a:"B"},
+    {id:2, q:"मिट्टी से बने हल के प्रतिरूप कहाँ मिले हैं?", o:["बनावली","कालीबंगन","कोटदीजी","लोथल"], a:"B"},
+    {id:3, q:"हड़प्पा सभ्यता के निवासियों को किस धातु का ज्ञान नहीं था?", o:["सोना","चाँदी","ताँबा","लोहा"], a:"D"},
+    {id:4, q:"भारतीय पुरातत्व का पिता किसे कहा जाता है?", o:["अलेक्ज़ेंडर कनिंघम","व्हीलर","जॉन मार्शल","एम.एस. वत्स"], a:"A"},
+    {id:5, q:"हड़प्पा सभ्यता के सबसे लंबे अभिलेख में लगभग कितने चिह्न हैं?", o:["12","16","20","26"], a:"D"},
+    {id:6, q:"फ़यांस से बने लघुपात्र कहाँ मिले हैं?", o:["हड़प्पा","मोहनजोदड़ो","कालीबंगन","केवल (A) और (B)"], a:"D"},
+    {id:7, q:"भारतीय पुरातत्व सर्वेक्षण की स्थापना कब हुई थी?", o:["1841","1851","1861","1871"], a:"C"},
+    {id:8, q:"हड़प्पा सभ्यता का विशाल स्नानागार कहाँ मिला है?", o:["मोहनजोदड़ो","लोथल","हड़प्पा","रोपड़"], a:"A"},
+    {id:9, q:"अशोक के अभिलेखों को सबसे पहले किसने पढ़ा?", o:["जेम्स प्रिंसेप","कनिंघम","व्हीलर","बी.बी. लाल"], a:"A"},
+    {id:10, q:"राजगीर किसकी राजधानी थी?", o:["मगध","वज्जि","अंग","मल्ल"], a:"A"},
+    {id:11, q:"धम्म महामात्त की नियुक्ति किसने की?", o:["चंद्रगुप्त मौर्य","अशोक","हर्षवर्धन","कनिष्क"], a:"B"},
+    {id:12, q:"प्रयाग प्रशस्ति में हरिषेण ने कुबेर, वरुण, इंद्र और यम की तुलना किससे की है?", o:["कनिष्क","समुद्रगुप्त","हर्षवर्धन","अशोक"], a:"B"},
+    {id:13, q:"तमिल संगम साहित्य में वेल्लालार किसे कहते थे?", o:["हलवाहा","दास","छोटे किसान","बड़े ज़मींदार"], a:"D"},
+    {id:14, q:"'हर्षचरित' के लेखक कौन थे?", o:["बाणभट्ट","हर्षवर्धन","हरिषेण","कल्हण"], a:"A"},
+    {id:15, q:"शुंग वंश की स्थापना किसने की थी?", o:["सिमुक","कनिष्क","खारवेल","पुष्यमित्र"], a:"D"},
+    {id:16, q:"शिल्प उत्पादकों और व्यापारियों के संघ को क्या कहा जाता था?", o:["सेट्ठी","सार्थवाह","श्रेणी","उपर्युक्त सभी"], a:"C"},
+    {id:17, q:"महाभारत का युद्ध कितने दिनों तक चला?", o:["12 दिन","14 दिन","16 दिन","18 दिन"], a:"D"},
+    {id:18, q:"'मृच्छकटिकम्' के लेखक कौन थे?", o:["कालिदास","शूद्रक","भारवि","भास"], a:"B"},
+    {id:19, q:"चीनी तीर्थयात्री ह्वेनसांग भारत कब आया?", o:["मौर्य काल","गुप्त काल","हर्षवर्धन काल","इनमें से कोई नहीं"], a:"C"},
+    {id:20, q:"'कुन्ती ओ निषादी' नामक लघुकथा किसने लिखी?", o:["जयशंकर प्रसाद","महादेवी वर्मा","प्रेमचंद","महाश्वेता देवी"], a:"D"},
+    {id:21, q:"जॉन मार्शल ने साँची पर लिखे अपने महत्वपूर्ण ग्रंथों को किसे समर्पित किया?", o:["नूरजहाँ","शाहजहाँ बेगम","सुल्तानजहाँ बेगम","इनमें से कोई नहीं"], a:"C"},
+    {id:22, q:"किस पिटक में बौद्ध दर्शन से जुड़े विषयों का संग्रह है?", o:["सुत्त पिटक","विनय पिटक","अभिधम्म पिटक","इनमें से कोई नहीं"], a:"C"},
+    {id:23, q:"दीपवंश और महावंश में किस क्षेत्र का इतिहास है?", o:["बर्मा","श्रीलंका","बिहार","तमिलनाडु"], a:"B"},
+    {id:24, q:"बुद्ध का महापरिनिर्वाण कहाँ हुआ था?", o:["सारनाथ","कुशीनगर","बोधगया","लुम्बिनी"], a:"B"},
+    {id:25, q:"महावीर का जन्म कहाँ हुआ था?", o:["लुम्बिनी","सारनाथ","पावापुरी","कुण्डग्राम"], a:"D"},
+    {id:26, q:"पार्श्वनाथ के चार महाव्रतों में महावीर ने क्या नया जोड़ा?", o:["ब्रह्मचर्य","अपरिग्रह","अस्तेय","अहिंसा"], a:"A"},
+    {id:27, q:"प्रथम जैन संगीति कहाँ हुई थी?", o:["राजगृह","साँची","पाटलिपुत्र","वल्लभी"], a:"A"},
+    {id:28, q:"नई दिल्ली में राष्ट्रीय संग्रहालय की नींव कब रखी गई थी?", o:["1947","1950","1952","1955"], a:"C"},
+    {id:29, q:"अशोक ने बराबर की गुफाएँ किसके लिए बनवाई थीं?", o:["आजीवक","बौद्ध","जैन","इनमें से सभी"], a:"A"},
+    {id:30, q:"साँची स्तूप को विश्व धरोहर स्थल कब घोषित किया गया था?", o:["1952","1969","1984","1989"], a:"C"},
+    {id:31, q:"किताब-उल-हिंद के लेखक कौन थे?", o:["इब्नबतूता","अल-बिरूनी","बर्नियर","अब्दुर रज़्ज़ाक"], a:"B"},
+    {id:32, q:"मुग़ल शहरों को 'शिविर नगर' किसने कहा था?", o:["टैवर्नियर","मार्को पोलो","बर्नियर","अल-बिरूनी"], a:"C"},
+    {id:33, q:"अल-बिरूनी को कौन बंधक बनाकर ख्वारिज्म से ग़ज़नी ले गया?", o:["बलबन","सुल्तान महमूद","मुहम्मद बिन तुग़लक़","बाबर"], a:"B"},
+    {id:34, q:"इब्नबतूता लगभग कितने वर्षों तक भारत में रहा?", o:["2","4","6","8"], a:"D"},
+    {id:35, q:"किताब-उल-हिंद कितने अध्यायों में विभक्त है?", o:["20","40","60","80"], a:"D"},
+    {id:36, q:"कर्नाटक में वीरशैव परंपरा का उद्भव किसके नेतृत्व में हुआ?", o:["बसवन्ना","अप्पार","सुन्दरार","आण्डाल"], a:"A"},
+    {id:37, q:"नयनार किस देवता की उपासना करते थे?", o:["इंद्र","गणेश","शिव","विष्णु"], a:"C"},
+    {id:38, q:"आण्डाल नामक महिला किसकी भक्त थीं?", o:["विष्णु","शिव","दुर्गा","ब्रह्मा"], a:"A"},
+    {id:39, q:"ताजिकिस्तान से आने वाले मुसलमानों को क्या कहा जाता था?", o:["तुरुष्क","ताजिक","पारसिक","शक"], a:"B"},
+    {id:40, q:"शेख शरफ़ुद्दीन यह्या मनेरी का संबंध कहाँ से है?", o:["दिल्ली","आगरा","बिहार","बंगाल"], a:"C"},
+    {id:41, q:"कबीर से संबंधित दोहे किस पुस्तक में संकलित हैं?", o:["बीजक","कबीर ग्रंथावली","गुरु ग्रंथ साहिब","उपर्युक्त सभी"], a:"D"},
+    {id:42, q:"मीरा के गुरु कौन थे?", o:["तुलसीदास","सूरदास","रैदास","बाबा फ़रीद"], a:"C"},
+    {id:43, q:"संत कबीर का जन्म कहाँ हुआ था?", o:["दिल्ली","वाराणसी","पटना","मथुरा"], a:"B"},
+    {id:44, q:"विजयनगर साम्राज्य पर सबसे पहले किस वंश ने शासन किया?", o:["अराविदु","संगम","सुलुव","तुलुव"], a:"B"},
+    {id:45, q:"विजयनगर साम्राज्य में मंदिर का प्रवेश द्वार क्या कहलाता था?", o:["गोपुरम","चैत्य","मण्डप","रथ गलियाँ"], a:"A"},
+    {id:46, q:"विरूपाक्ष मंदिर कहाँ स्थित है?", o:["हम्पी","मदुरै","तंजावुर","बेलूर"], a:"A"},
+    {id:47, q:"विजयनगर साम्राज्य में कुदिरई चेट्टी किसे कहा जाता था?", o:["कपड़ों के व्यापारी","घोड़ों के व्यापारी","मसालों के व्यापारी","रत्नों के व्यापारी"], a:"B"},
+    {id:48, q:"1565 में तालीकोटा के युद्ध में विजयनगर की सेना का नेतृत्व किसने किया?", o:["कृष्णदेव राय","राम राय","हरिहर","देव राय"], a:"B"},
+    {id:49, q:"निम्नलिखित में से कौन फ़ारस के राजा का दूत था?", o:["अब्दुर रज़्ज़ाक","निकोलो द कॉन्टी","फ़र्नाओ नूनिज़","इनमें से कोई नहीं"], a:"A"},
+    {id:50, q:"हम्पी की मातृदेवी कौन थी?", o:["दुर्गा","काली","पम्पादेवी","लक्ष्मी"], a:"C"},
+    {id:51, q:"सत्रहवीं सदी में 'पाही-काष्ट' किसे कहा जाता था?", o:["प्रवासी ठेकेदार किसान","व्यापारी","ज़मींदार","इनमें से कोई नहीं"], a:"A"},
+    {id:52, q:"किस मुग़ल बादशाह ने तंबाकू पर प्रतिबंध लगाया?", o:["बाबर","अकबर","जहाँगीर","शाहजहाँ"], a:"C"},
+    {id:53, q:"दान के रूप में दिया गया राजस्व अनुदान क्या कहलाता था?", o:["जजमानी","मीरास","वतन","सुयूरग़ाल"], a:"D"},
+    {id:54, q:"बाबर ने बाबरनामा किस भाषा में लिखा था?", o:["उर्दू","तुर्की","फ़ारसी","संस्कृत"], a:"B"},
+    {id:55, q:"वह भूमि जिस पर 5 या उससे अधिक वर्षों से खेती नहीं की गई हो, क्या कहलाती थी?", o:["चचर","पोलज","बंजर","परौती"], a:"C"},
+    {id:56, q:"अकबरनामा कितने खंडों में विभक्त है?", o:["3","5","7","9"], a:"A"},
+    {id:57, q:"अकबर का वित्त मंत्री कौन था?", o:["अबुल फ़ज़ल","फ़ैज़ी","टोडरमल","मानसिंह"], a:"C"},
+    {id:58, q:"पानीपत की दूसरी लड़ाई कब हुई?", o:["1526","1556","1761","1885"], a:"B"},
+    {id:59, q:"1690 में भारत की यात्रा करने वाले जोवानी कारेरी किस देश के निवासी थे?", o:["पुर्तगाल","स्पेन","इटली","फ्रांस"], a:"C"},
+    {id:60, q:"आइन-ए-अकबरी के किस भाग (दफ़्तर) में शाही घर-परिवार और उसके रख-रखाव की सूचनाएँ हैं?", o:["मंज़िल-आबादी","मुल्क-आबादी","सिपाह-आबादी","इनमें से कोई नहीं"], a:"A"},
+    {id:61, q:"किस प्रदेश में सबसे पहले औपनिवेशिक शासन की स्थापना हुई थी?", o:["बंगाल","मद्रास","बंबई","पंजाब"], a:"A"},
+    {id:62, q:"सिकमी रैयत कौन थे?", o:["ज़मींदार","ख़ुद-काष्ट रैयत","उप-रैयत","इनमें से कोई नहीं"], a:"C"},
+    {id:63, q:"बंगाल में जोतदारों को क्या कहते थे?", o:["हावलदार","गाँटीदार","मंडल","उपर्युक्त सभी"], a:"D"},
+    {id:64, q:"1780 के दशक में भागलपुर के किस कलेक्टर ने पहाड़िया मुखियाओं को एक वार्षिक भत्ता देने की नीति अपनाई?", o:["ऑगस्टस क्लीवलैंड","बुकानन","विलियम हॉजेस","इनमें से कोई नहीं"], a:"A"},
+    {id:65, q:"संथाल विद्रोह कब हुआ था?", o:["1855-56","1756-57","1792-93","1863-64"], a:"A"},
+    {id:66, q:"'पिट्स इंडिया एक्ट' कब पारित हुआ?", o:["1765","1773","1784","1793"], a:"C"},
+    {id:67, q:"अंग्रेज़ों ने दक्कन में किस राजस्व प्रणाली को लागू किया?", o:["स्थायी","रैयतवाड़ी","महलवाड़ी","उपर्युक्त सभी"], a:"B"},
+    {id:68, q:"ब्रिटेन में कपास आपूर्ति संघ की स्थापना कब हुई?", o:["1857","1859","1861","1864"], a:"C"},
+    {id:69, q:"कलकत्ता के अलीपुर चिड़ियाघर की स्थापना किसने की?", o:["विलियम जोन्स","बुकानन","बेंटिंक","हॉजेस"], a:"B"},
+    {id:70, q:"1857 में मेरठ से दिल्ली विद्रोही सैनिकों का दस्ता कब पहुँचा?", o:["10 मई","11 मई","12 मई","13 मई"], a:"B"},
+    {id:71, q:"1856 में अवध के किस नवाब को कुशासन के कारण अंग्रेज़ों ने हटाया?", o:["वाजिद अली शाह","अहमदुल्लाह शाह","शाह मल","बिरजिस क़द्र"], a:"A"},
+    {id:72, q:"1829 में किस गवर्नर जनरल ने सती प्रथा को ख़त्म करने के लिए कानून बनाया?", o:["लॉर्ड डलहौज़ी","लॉर्ड वेलेज़ली","लॉर्ड विलियम बेंटिंक","कैनिंग"], a:"C"},
+    {id:73, q:"'बंगाल आर्मी की पौधशाला' किसे कहा जाता था?", o:["बिहार","अवध","झाँसी","बर्दवान"], a:"B"},
+    {id:74, q:"'गोद निषेध नीति' का शिकार कौन राज्य हुआ?", o:["झाँसी","नागपुर","सतारा","इनमें से सभी"], a:"D"},
+    {id:75, q:"1857 का विद्रोह किसने शुरू किया था?", o:["सिपाही","ज़मींदार","छात्र","किसान"], a:"A"},
+    {id:76, q:"1859 में टॉमस जोन्स बार्कर ने कौन सा चित्र बनाया था?", o:["द रिलीफ़ ऑफ़ लखनऊ","इन मेमोरियम","जस्टिस","इनमें से कोई नहीं"], a:"A"},
+    {id:77, q:"'गेटवे ऑफ़ इंडिया' का निर्माण कहाँ हुआ?", o:["दिल्ली","बंबई","कलकत्ता","मद्रास"], a:"B"},
+    {id:78, q:"सुभद्रा कुमारी चौहान ने \"खूब लड़ी मर्दानी...\" पंक्तियाँ किसकी प्रशंसा में लिखी थीं?", o:["लक्ष्मीबाई","कुँवर सिंह","बेगम हज़रत महल","मंगल पांडे"], a:"A"},
+    {id:79, q:"महात्मा गांधी 1915 में कहाँ से भारत लौटे थे?", o:["इंग्लैंड","अमेरिका","दक्षिण अफ्रीका","फ्रांस"], a:"C"},
+    {id:80, q:"गांधी जी को एक वर्ष तक ब्रिटिश भारत की यात्रा करने की सलाह किसने दी?", o:["लाल","बाल","पाल","गोखले"], a:"D"},
+    {id:81, q:"फ़रवरी 1916 में गांधी जी की पहली महत्वपूर्ण सार्वजनिक उपस्थिति कहाँ हुई?", o:["वाराणसी","कराची","लखनऊ","कलकत्ता"], a:"A"},
+    {id:82, q:"निम्नलिखित में से कौन गांधीजी से जुड़ा है?", o:["चंपारण आंदोलन","अहमदाबाद मिल हड़ताल","खेड़ा सत्याग्रह","इनमें से सभी"], a:"D"},
+    {id:83, q:"जलियाँवाला बाग़ हत्याकांड कब हुआ था?", o:["13 अप्रैल 1917","14 अप्रैल 1918","13 अप्रैल 1919","14 अप्रैल 1919"], a:"C"},
+    {id:84, q:"गांधीजी द्वारा शुरू किया गया पहला जन आंदोलन कौन था?", o:["नमक आंदोलन","असहयोग आंदोलन","स्वदेशी आंदोलन","भारत छोड़ो आंदोलन"], a:"B"},
+    {id:85, q:"गांधीजी के जीवनी लेखक लुई फ़िशर किस देश के निवासी थे?", o:["इंग्लैंड","फ्रांस","अमेरिका","स्पेन"], a:"C"},
+    {id:86, q:"'गांधी एज़ महात्मा' की रचना किसने की?", o:["लुई फ़िशर","शाहिद अमीन","राजेंद्र प्रसाद","ब्रूमफ़ील्ड"], a:"B"},
+    {id:87, q:"साइमन कमीशन भारत कब आया था?", o:["1927","1928","1929","1930"], a:"B"},
+    {id:88, q:"कांग्रेस के किस अधिवेशन में 'पूर्ण स्वराज' की घोषणा की गई?", o:["लखनऊ","कलकत्ता","लाहौर","इलाहाबाद"], a:"C"},
+    {id:89, q:"दांडी मार्च कहाँ से शुरू हुआ?", o:["सेवाग्राम आश्रम","साबरमती आश्रम","कोचरब आश्रम","भितिहरवा आश्रम"], a:"B"},
+    {id:90, q:"गांधी-इरविन समझौता कब हुआ?", o:["1930","1931","1932","1933"], a:"B"},
+    {id:91, q:"भगत सिंह को फाँसी कब दी गई?", o:["21 मार्च 1930","23 मार्च 1930","21 मार्च 1931","23 मार्च 1931"], a:"D"},
+    {id:92, q:"'दिल्ली चलो' का नारा किसने दिया?", o:["सुभाष चंद्र बोस","रास बिहारी बोस","जयप्रकाश नारायण","इनमें से कोई नहीं"], a:"A"},
+    {id:93, q:"सुभाष चंद्र बोस ने 1943 में स्वतंत्र भारत की अस्थायी सरकार की स्थापना कहाँ की?", o:["सिंगापुर","टोक्यो","रंगून","बर्लिन"], a:"A"},
+    {id:94, q:"कैबिनेट मिशन योजना के अध्यक्ष कौन थे?", o:["क्रिप्स","एलेक्ज़ेंडर","लॉरेंस","वेवेल"], a:"C"},
+    {id:95, q:"1945 में ब्रिटेन में किस पार्टी की सरकार बनी?", o:["लेबर पार्टी","कंज़र्वेटिव पार्टी","लिबरल पार्टी","लिबरल नेशनल पार्टी"], a:"A"},
+    {id:96, q:"15 अगस्त 1947 को जब दिल्ली में उत्सव हो रहा था, तब गांधी जी कहाँ उपवास कर रहे थे?", o:["नोआखाली","कलकत्ता","पटना","साबरमती आश्रम"], a:"B"},
+    {id:97, q:"संविधान के निर्माण में कितना समय लगा?", o:["2 वर्ष 11 माह 18 दिन","3 वर्ष 11 माह 18 दिन","2 वर्ष 11 माह 12 दिन","3 वर्ष 11 माह 12 दिन"], a:"A"},
+    {id:98, q:"संविधान सभा की संचालन समिति के अध्यक्ष कौन थे?", o:["बी.आर. अंबेडकर","राजेंद्र प्रसाद","के.एम. मुंशी","बी.एन. राव"], a:"B"},
+    {id:99, q:"भारत की अंतरिम सरकार के श्रम मंत्री कौन थे?", o:["जगजीवन राम","जॉन मथाई","लियाक़त अली","राजेंद्र प्रसाद"], a:"A"},
+    {id:100, q:"भारतीय संविधान के अनुसार संप्रभुता कहाँ निहित है?", o:["राष्ट्रपति में","प्रधानमंत्री में","न्यायपालिका में","भारत के लोगों में"], a:"D"}
+];
+
+// ============ 30 लघु उत्तरीय प्रश्न ============
+const shortQuestions = [
+    {q:"Q1. सिंधु घाटी सभ्यता की भौगोलिक सीमा क्या थी?", a:"सिंधु घाटी सभ्यता बलूचिस्तान के सुत्कागेंडोर से उत्तर प्रदेश के अलमगीरपुर तक और जम्मू के मंडा से महाराष्ट्र के दैमाबाद तक फैली थी। इसमें पंजाब, हरियाणा, राजस्थान, गुजरात और पाकिस्तान के भाग शामिल थे।"},
+    {q:"Q2. सिंधु घाटी सभ्यता में शवों के दाह संस्कार की दो विधियाँ लिखें।", a:"(1) शव का पूर्ण दफ़न, (2) दाह संस्कार के बाद राख का दफ़न। कुछ स्थलों पर आंशिक दफ़न भी मिलता है।"},
+    {q:"Q3. सिंधु घाटी सभ्यता के चार प्रमुख कृषि उत्पाद क्या थे?", a:"गेहूँ, जौ, मटर और कपास प्रमुख कृषि उत्पाद थे। वे खजूर, तिल और सरसों भी उगाते थे।"},
+    {q:"Q4. सोलह महाजनपदों में से किन्हीं चार के नाम लिखें।", a:"मगध, कोसल, वत्स और अवंति चार प्रमुख महाजनपद थे। अन्य में वज्जि, मल्ल, कुरु और पांचाल शामिल हैं।"},
+    {q:"Q5. मौर्यकालीन इतिहास के किन्हीं चार स्रोतों के नाम लिखें।", a:"(1) कौटिल्य का अर्थशास्त्र, (2) मेगस्थनीज़ की इंडिका, (3) अशोक के अभिलेख, (4) बौद्ध और जैन ग्रंथ, (5) पुराण।"},
+    {q:"Q6. बहिर्विवाह पद्धति की दो विशेषताएँ लिखें।", a:"(1) अपने गोत्र या कुल के बाहर विवाह, (2) रक्त संबंधियों के बीच विवाह का निषेध। यह सामाजिक सामंजस्य बनाए रखने के लिए प्रचलित था।"},
+    {q:"Q7. मनुस्मृति के आधार पर पुरुषों के लिए संपत्ति अर्जित करने के किन्हीं दो तरीकों का उल्लेख करें।", a:"(1) उत्तराधिकार (दायभाग), (2) खरीद, (3) विजय, (4) निवेश, (5) उपहार, (6) विवाह।"},
+    {q:"Q8. थेरीगाथा क्या है?", a:"थेरीगाथा बौद्ध भिक्षुणियों (थेरी) द्वारा रचित श्लोकों का संग्रह है। यह सुत्त पिटक का भाग है और उनके आध्यात्मिक अनुभवों और शिक्षाओं को समेटे हुए है।"},
+    {q:"Q9. आजीवक दर्शन क्या है?", a:"आजीवक एक प्राचीन भारतीय दार्शनिक संप्रदाय था जिसकी स्थापना मक्खलि गोसाल ने की थी। यह नियतिवाद में विश्वास करता था और स्वतंत्र इच्छा को नकारता था। यह बौद्ध और जैन धर्म का समकालीन था।"},
+    {q:"Q10. इब्नबतूता ने भारत की डाक व्यवस्था का वर्णन किस प्रकार किया?", a:"इब्नबतूता ने भारत की डाक व्यवस्था को कुशल बताया, जिसमें नियमित अंतराल पर रिले स्टेशन थे। उन्होंने दो प्रकार बताए: घुड़सवार डाक (उलूक) और पदाति डाक (दावा)।"},
+    {q:"Q11. मार्को पोलो कौन था? वह भारत क्यों आया था?", a:"मार्को पोलो वेनिस का एक इतालवी व्यापारी और खोजी था। वह चीन और एशिया की यात्रा के दौरान भारत आया। उसने भारतीय रीति-रिवाजों, व्यापार और समाज के बारे में लिखा।"},
+    {q:"Q12. दो महिला भक्ति संतों के नाम लिखें।", a:"(1) मीराबाई, (2) आण्डाल, (3) लल्लेश्वरी, (4) अक्कमहादेवी। उन्होंने भक्ति गीतों की रचना की और सामाजिक मानदंडों को चुनौती दी।"},
+    {q:"Q13. अलवार और नयनार संतों ने जाति प्रथा की आलोचना किस प्रकार की?", a:"अलवार और नयनार ने जाति भेद को अस्वीकार किया। उन्होंने सभी जातियों और लिंगों के भक्तों को स्वीकार किया। उन्होंने कर्मकांड और जन्म के स्थान पर भक्ति पर ज़ोर दिया।"},
+    {q:"Q14. विजयनगर कालीन सिंचाई के 4 साधनों का उल्लेख करें।", a:"(1) कुएँ, (2) तालाब, (3) नहरें, (4) नदी मार्ग। वे लिफ्ट सिंचाई और बाँधों का भी उपयोग करते थे।"},
+    {q:"Q15. महानवमी डिब्बा में आयोजित होने वाले दो त्योहारों के नाम लिखें।", a:"(1) महानवमी उत्सव, (2) विजयादशमी। इन्हें भव्य जुलूस, नृत्य और संगीत के साथ मनाया जाता था।"},
+    {q:"Q16. चचर और बंजर भूमि किसे कहते थे?", a:"चचर वह भूमि थी जो 3-4 वर्षों से परती छोड़ी गई हो। बंजर वह भूमि थी जिस पर 5 या अधिक वर्षों से खेती नहीं की गई हो।"},
+    {q:"Q17. ख़ुद-काष्ट और पाही-काष्ट किसानों में क्या अंतर था?", a:"ख़ुद-काष्ट स्थायी किसान थे जो अपनी भूमि जोतते थे। पाही-काष्ट प्रवासी ठेकेदार किसान थे जो दूसरों की भूमि जोतते थे।"},
+    {q:"Q18. अकबर का शासनकाल क्या था?", a:"अकबर ने 1556 से 1605 तक शासन किया। उनका शासन धार्मिक सहिष्णुता, प्रशासनिक सुधारों और सांस्कृतिक समन्वय के लिए जाना जाता है।"},
+    {q:"Q19. स्थायी बंदोबस्त किसने और कब लागू किया?", a:"लॉर्ड कॉर्नवालिस ने 1793 में बंगाल में स्थायी बंदोबस्त लागू किया। इसने ज़मींदारों के साथ भूमि राजस्व को स्थायी रूप से तय कर दिया।"},
+    {q:"Q20. 'दक्कन दंगा आयोग' का गठन क्यों किया गया?", a:"दक्कन दंगा आयोग 1875 में दक्कन में किसान दंगों के कारणों की जाँच के लिए बनाया गया था। इसने ऋणग्रस्तता और भूमि अलगाव की समस्याओं की जाँच की।"},
+    {q:"Q21. संथाल विद्रोह कब हुआ? इसके नेता कौन थे?", a:"संथाल विद्रोह 1855-56 में हुआ। इसका नेतृत्व सिद्धू और कान्हू मुर्मू ने किया। यह साहूकारों और ज़मींदारों द्वारा संथालों के शोषण के विरुद्ध था।"},
+    {q:"Q22. 1857 के विद्रोह में मुख्य भूमिका निभाने वाली किन्हीं दो महिलाओं का नाम लिखें।", a:"(1) झाँसी की रानी लक्ष्मीबाई, (2) अवध की बेगम हज़रत महल, (3) रानी अवंतीबाई, (4) आशा देवी।"},
+    {q:"Q23. तांतिया टोपे कौन थे? उनकी मृत्यु कैसे हुई?", a:"तांतिया टोपे 1857 के विद्रोह के सेनापति और नाना साहिब के निकट सहयोगी थे। उन्हें अंग्रेज़ों ने 1859 में पकड़कर फाँसी दे दी।"},
+    {q:"Q24. 1857 के विद्रोह के दौरान ब्रिटिश अख़बारों में छपी तस्वीरों का वहाँ की जनता पर क्या असर हुआ?", a:"तस्वीरों ने भारतीयों को बर्बर और कायर के रूप में चित्रित किया। इससे ब्रिटेन में भारतीयों की नकारात्मक छवि बनी और ब्रिटिश दमन को उचित ठहराया गया।"},
+    {q:"Q25. चंपारण आंदोलन के क्या कारण थे?", a:"चंपारण आंदोलन (1917) ब्रिटिश बागान मालिकों द्वारा लगाए गए तिनकठिया प्रथा के विरुद्ध था। किसानों को अपनी भूमि के 3/20वें भाग पर नील उगाने के लिए बाध्य किया जाता था।"},
+    {q:"Q26. भगत सिंह को किस आरोप में फाँसी की सज़ा दी गई?", a:"भगत सिंह को सहायक पुलिस अधीक्षक जॉन सांडर्स की हत्या में शामिल होने के कारण मृत्युदंड दिया गया। उन पर हत्या और साज़िश का आरोप था।"},
+    {q:"Q27. 1929 का लाहौर कांग्रेस अधिवेशन क्यों महत्वपूर्ण माना जाता है? दो कारण लिखें।", a:"(1) कांग्रेस ने 'पूर्ण स्वराज' को अपना लक्ष्य घोषित किया, (2) इसने सविनय अवज्ञा आंदोलन को अधिकृत किया, (3) जवाहरलाल नेहरू अध्यक्ष चुने गए।"},
+    {q:"Q28. अगस्त प्रस्ताव से आप क्या समझते हैं?", a:"अगस्त प्रस्ताव (1946) ब्रिटिश सरकार द्वारा भारत को सत्ता हस्तांतरण की योजना थी। इसने प्रांतों को स्वायत्तता के साथ संघीय संघ का प्रस्ताव रखा। इससे अंतरिम सरकार का गठन हुआ।"},
+    {q:"Q29. राष्ट्रीय आंदोलन के अध्ययन के लिए अख़बार महत्वपूर्ण स्रोत क्यों हैं?", a:"अख़बार घटनाओं के समकालीन विवरण, जनमत और नेताओं के विचार प्रदान करते हैं। वे बहस, विरोध और सरकारी नीतियों को भी दर्ज करते हैं। स्वतंत्रता संग्राम को समझने के लिए वे महत्वपूर्ण हैं।"},
+    {q:"Q30. हंसा मेहता ने संविधान सभा में महिलाओं के लिए क्या माँग रखी?", a:"हंसा मेहता ने महिलाओं के लिए समान अधिकारों की माँग की, जिनमें मताधिकार, संपत्ति का अधिकार और विवाह में समानता शामिल थी। उन्होंने जीवन के सभी क्षेत्रों में महिलाओं की भागीदारी की वकालत की।"}
+];
+
+// ============ 8 दीर्घ उत्तरीय प्रश्न ============
+const longQuestions = [
+    {q:"Q31. सिंधु घाटी सभ्यता के विस्तार का वर्णन करें।", a:"सिंधु घाटी सभ्यता बलूचिस्तान के सुत्कागेंडोर से उत्तर प्रदेश के अलमगीरपुर तक और जम्मू के मंडा से महाराष्ट्र के दैमाबाद तक फैली थी। इसमें पंजाब, हरियाणा, राजस्थान, गुजरात और पाकिस्तान के भाग शामिल थे। प्रमुख स्थलों में हड़प्पा, मोहनजोदड़ो, कालीबंगन, लोथल, धौलावीरा और राखीगढ़ी शामिल हैं। यह 1.5 मिलियन वर्ग किलोमीटर से अधिक क्षेत्र में फैली सबसे बड़ी प्राचीन सभ्यताओं में से एक थी।"},
+    {q:"Q32. गौतम बुद्ध की जीवनी और उपदेशों का वर्णन करें।", a:"गौतम बुद्ध का जन्म 563 ईसा पूर्व में लुम्बिनी में हुआ था। वे राजा शुद्धोधन के पुत्र थे। उन्होंने 29 वर्ष की आयु में गृह त्याग किया, 35 वर्ष में बोधगया में ज्ञान प्राप्त किया और सारनाथ में पहला उपदेश दिया। उनकी मृत्यु 80 वर्ष में कुशीनगर में हुई। उनके उपदेशों में चार आर्य सत्य, अष्टांगिक मार्ग और मध्यम मार्ग शामिल हैं। उन्होंने अहिंसा, करुणा और ध्यान पर ज़ोर दिया।"},
+    {q:"Q33. मौर्य साम्राज्य के पतन के कारणों पर प्रकाश डालें।", a:"कारण: (1) अशोक के बाद कमज़ोर उत्तराधिकारी, (2) प्रशासनिक अक्षमता, (3) आर्थिक पतन, (4) अशोक की नीतियों के विरुद्ध ब्राह्मण प्रतिक्रिया, (5) पुष्यमित्र शुंग का तख़्तापलट, (6) विदेशी आक्रमण, (7) बौद्ध धर्म का प्रसार, (8) साम्राज्य का आकार नियंत्रण के लिए बहुत बड़ा होना।"},
+    {q:"Q34. भक्ति आंदोलन के प्रभावों की समीक्षा करें।", a:"प्रभाव: (1) धार्मिक समानता को बढ़ावा, (2) जाति प्रथा को चुनौती, (3) जनभाषा साहित्य का लोकप्रियकरण, (4) सामाजिक सामंजस्य को बढ़ावा, (5) धार्मिक जीवन में महिलाओं की भागीदारी को प्रोत्साहन, (6) सामाजिक सुधारों को प्रेरणा, (7) क्षेत्रीय साहित्य और संगीत को प्रेरणा।"},
+    {q:"Q35. मुग़लकालीन भू-राजस्व व्यवस्था पर प्रकाश डालें।", a:"मुग़ल भू-राजस्व व्यवस्था: (1) भूमि की माप और वर्गीकरण (पोलज, परौती, चचर, बंजर), (2) राजस्व नकद में तय, (3) अकबर और टोडरमल द्वारा ज़ब्ती प्रणाली की शुरुआत, (4) दस वर्षीय औसत उत्पादन और कीमतों के आधार पर राजस्व की गणना, (5) किसान ज़मींदारों को राजस्व देते थे जो राज्य को अदा करते थे।"},
+    {q:"Q36. स्थायी बंदोबस्त व्यवस्था की मुख्य विशेषताओं का उल्लेख करें।", a:"विशेषताएँ: (1) 1793 में कॉर्नवालिस द्वारा शुरू, (2) भूमि राजस्व स्थायी रूप से तय, (3) ज़मींदार भूमि के मालिक बने, (4) किसानों से राजस्व वसूला जाता था, (5) ज़मींदारों को ब्रिटिश को निश्चित राजस्व देना होता था, (6) किसानों को भूमि पर कोई अधिकार नहीं था, (7) इससे अनुपस्थित ज़मींदारी को बढ़ावा मिला।"},
+    {q:"Q37. भारत में राष्ट्रवाद के उदय के कारणों पर प्रकाश डालें।", a:"कारण: (1) ब्रिटिश शोषण, (2) आर्थिक शोषण, (3) ब्रिटिश शासन के तहत राजनीतिक एकता, (4) पाश्चात्य शिक्षा का परिचय, (5) प्रेस का विकास, (6) सामाजिक-धार्मिक सुधार, (7) मध्यम वर्ग का उदय, (8) ब्रिटिश विरोधी आंदोलन, (9) गांधी, तिलक और नेहरू जैसे नेताओं की भूमिका।"},
+    {q:"Q38. आधुनिक भारत के निर्माण में डॉ. बी.आर. अंबेडकर के योगदान का मूल्यांकन करें।", a:"डॉ. बी.आर. अंबेडकर: (1) भारतीय संविधान के जनक, (2) सामाजिक न्याय के चैंपियन, (3) दलित वर्गों के नेता, (4) महिलाओं के अधिकारों के समर्थक, (5) आरक्षण प्रणाली की स्थापना, (6) सभी के लिए शिक्षा की वकालत, (7) इंडिपेंडेंट लेबर पार्टी की स्थापना, (8) भारत के पहले क़ानून मंत्री।"}
+];
+
+const TOTAL = questions.length;
+const LETTERS = ['A','B','C','D'];
+let userName = "", userAnswers = new Array(TOTAL).fill(null);
+let clickHistory = {};
+let timeLeft = 50 * 60;
+let timerInterval = null, startTime = 0, submitted = false;
+let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
+let deviceDetails = {};
+let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+let globalAdminData = [];
+let currentModalUserIndex = -1;
+let currentModalFilter = 'all'; 
+let hasNotified53 = false;
+
+if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+}
+window.toggleDarkMode = function() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+};
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){
+  let safe = esc(text);
+  safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+  return safe.replace(/\n/g,'<br>');
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById('short-ans-container').innerHTML = shortQuestions.map(dq => `
+        <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm mb-3">
+            <p class="font-bold text-gray-800 dark:text-gray-200 mb-2 whitespace-pre-line">${dq.q}</p>
+            <div class="text-sm text-gray-700 dark:text-gray-300 bg-blue-50 dark:bg-blue-900/30 p-3 rounded-lg overflow-x-auto"><b>उत्तर:</b> ${dq.a}</div>
+        </div>
+    `).join('');
+    document.getElementById('long-ans-container').innerHTML = longQuestions.map(dq => `
+        <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm mb-3">
+            <p class="font-bold text-gray-800 dark:text-gray-200 mb-2 whitespace-pre-line">${dq.q}</p>
+            <div class="text-sm text-gray-700 dark:text-gray-300 bg-blue-50 dark:bg-blue-900/30 p-3 rounded-lg overflow-x-auto"><b>उत्तर:</b> ${dq.a}</div>
+        </div>
+    `).join('');
+});
+
+// ============ हार्डवेयर और फोरेंसिक ============
+function getCanvasFingerprint() {
+    try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = "top";
+        ctx.font = "14px 'Arial'";
+        ctx.fillStyle = "#f60";
+        ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069";
+        ctx.fillText("Studycare, testing fingerprint!", 2, 15);
+        return btoa(canvas.toDataURL()).slice(-30);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getAudioFingerprint() {
+    try {
+        const context = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+        const oscillator = context.createOscillator();
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(10000, context.currentTime);
+        const compressor = context.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-50, context.currentTime);
+        oscillator.connect(compressor);
+        compressor.connect(context.destination);
+        oscillator.start(0);
+        const buffer = await context.startRendering();
+        return buffer.getChannelData(0).slice(4500, 5000).reduce((acc, val) => acc + Math.abs(val), 0).toString().slice(-10);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getHardwareDetails() {
+    let model = '';
+    let ua = navigator.userAgent;
+
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        try {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
+            if (hints.model && hints.model.trim() !== "") model = hints.model;
+        } catch (e) { console.log("Hints blocked:", e); }
+    }
+
+    if (!model || model === "K" || model === "Unknown") {
+        if (/iPhone/i.test(ua)) model = "Apple iPhone";
+        else if (/iPad/i.test(ua)) model = "Apple iPad";
+        else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+        else if (/Android/i.test(ua)) {
+            const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+            if (m1 && m1[1] && m1[1] !== "K" && !m1[1].includes("wv")) {
+                model = m1[1].trim();
+            } else {
+                const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/);
+                if (m2 && m2[1] !== "K") model = m2[1].trim();
+            }
+        } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+        else if (/Linux/i.test(ua)) model = "Linux Device";
+    }
+    
+    if (!model || model === "K") model = "Privacy Blocked (Unknown)";
+
+    let battery = "API Blocked";
+    try {
+        if (navigator.getBattery) {
+            const bat = await navigator.getBattery();
+            battery = `${Math.round(bat.level * 100)}% ${bat.charging ? '(Charging)' : ''}`;
+        }
+    } catch(e) {}
+
+    let net = "Unknown";
+    try {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) net = `${conn.effectiveType || ''} | ${conn.downlink || '?'}Mbps | RTT: ${conn.rtt || '?'}ms`;
+    } catch(e) {}
+
+    let gpu = "Unknown";
+    try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+    } catch(e) {}
+
+    deviceDetails = { 
+        ua, model, 
+        platform: navigator.platform || '-', 
+        screen: `${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, 
+        cores: navigator.hardwareConcurrency || '-',
+        memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '-',
+        lang: navigator.language || '-', 
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '-',
+        battery, net, gpu,
+        canvasHash: getCanvasFingerprint(),
+        audioHash: await getAudioFingerprint()
+    };
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu', () => { behavioralData.rightClicks++; });
+document.addEventListener('copy', () => { behavioralData.copyAttempts++; });
+
+async function getIPAndLocation() {
+  const sources = [
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country, org:d.connection?.isp, src:'ipwho.is'})}
+  ];
+  for (const s of sources) {
+    try {
+      const r = await fetch(s.url);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const m = s.map(d);
+      if (m.ip) {
+        userIP = m.ip;
+        userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,'');
+        ipSource = m.src;
+        deviceDetails.ipOrg = m.org || '-';
+        return;
+      }
+    } catch(e) {}
+  }
+  userIP = "Blocked"; ipSource = "none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async () => {
+  try {
+    const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter');
+    const res = await window.firebaseRunTransaction(counterRef, c => (c || 0) + 1);
+    if (!res.committed) return;
+    const visitorNum = res.snapshot.val();
+    const resultsRef = window.firebaseRef(window.firebaseDB, 'history_paper2027_results');
+    
+    await window.firebasePush(resultsRef, {
+      name: `User ${visitorNum}`, event: "Website Visit",
+      score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+      ip: userIP, ipSource, location: userLocation,
+      deviceModel: deviceDetails.model || 'Unknown',
+      deviceDetails, behavioralData,
+      timestamp: new Date().toLocaleString(), ts: Date.now(),
+      answers: {}, clickHistory: {}
+    });
+
+    sendTelegramNotification(`🚨 <b>New Visitor!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+
+  } catch(e) { console.error("Visit log error", e); }
+});
+
+window.tc = 0; window.tt;
+document.getElementById('main-title').addEventListener('click', () => {
+  window.tc++;
+  if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 1500);
+  else if (window.tc === 4) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+});
+
+window.startQuiz = function() {
+  userName = document.getElementById('username').value.trim();
+  if (!userName) { alert("कृपया अपना नाम लिखें!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions();
+  window.updateProgress();
+  startTime = Date.now();
+  window.startTimer();
+};
+
+window.renderAllQuestions = function() {
+  const container = document.getElementById('all-questions-container');
+  let html = '';
+  questions.forEach((q, index) => {
+    let optionsHTML = q.o.map((opt, i) => `
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30 dark:group-hover:bg-blue-900/20">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm font-bold text-gray-600 dark:text-gray-300 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html += `
+      <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 dark:text-gray-100 mb-4 text-sm md:text-base leading-relaxed">प्रश्न ${index + 1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML = html;
+};
+
+window.switchTab = function(tab) {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('bg-primary', 'text-white');
+    btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
+  });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
+  document.getElementById('tab-'+tab).classList.add('bg-primary', 'text-white');
+
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('short-container').classList.add('hidden');
+  document.getElementById('long-container').classList.add('hidden');
+
+  if (tab === 'obj') {
+    document.getElementById('all-questions-container').classList.remove('hidden');
+  } else if (tab === 'short') {
+    document.getElementById('short-container').classList.remove('hidden');
+  } else {
+    document.getElementById('long-container').classList.remove('hidden');
+  }
+};
+
+window.selectOption = function(qi, letter) {
+  if (submitted) return;
+  userAnswers[qi] = letter;
+  if (!clickHistory[qi]) clickHistory[qi] = [];
+  const timeSpent = startTime ? Math.floor((Date.now() - startTime)/1000) : 0;
+  clickHistory[qi].push({ opt: letter, time: timeSpent });
+  window.updateProgress();
+
+  const attempted = userAnswers.filter(a => a !== null).length;
+  if (attempted === 53 && !hasNotified53) {
+      hasNotified53 = true;
+      alert("⚠️ सूचना: बिहार बोर्ड में केवल 50 MCQ ही करने हैं! आपने अभी तक 53 प्रश्न कर लिए हैं। कृपया ध्यान रखें।");
+      sendTelegramNotification(`⚠️ <b>Alert!</b> ${userName} ने 53 प्रश्न कर लिए हैं।`);
+  }
+};
+
+window.updateProgress = function() {
+  const done = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progress').innerText = `(${done}/${TOTAL})`;
+};
+
+window.startTimer = function() {
+  const display = document.getElementById('timer-display');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("समय समाप्त! परीक्षा जमा की गई।");
+      window.submitQuiz(true, "Timeout");
+      return;
+    }
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    display.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  }, 1000);
+};
+
+window.promptSubmit = function() {
+    if (submitted) return;
+    const left = userAnswers.filter(a => a === null).length;
+    let msg = "क्या आप वाकई परीक्षा जमा करना चाहते हैं?";
+    if (left > 0) {
+        msg = `आपने ${left} प्रश्न छोड़े हैं। क्या आप वाकई जमा करना चाहते हैं?`;
+    }
+    if (confirm(msg)) {
+        window.submitQuiz(true, "Manual Submit");
+    }
+};
+
+window.submitQuiz = function(force, reason = "Manual") {
+  if (submitted) return;
+  clearInterval(timerInterval);
+  submitted = true;
+
+  let score = 0, correct = 0, wrong = 0, skipped = 0;
+
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if (ua === null) { skipped++; }
+    else if (ua === q.a) { score += 1; correct++; }
+    else { wrong++; }
+  });
+
+  const percentage = Math.round((score / TOTAL) * 100);
+
+  const scoreDisp = document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText = score;
+  document.getElementById('inline-percentage').innerText = percentage + '%';
+  document.getElementById('inline-correct').innerText = `✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText = `❌ ${wrong}`;
+  document.getElementById('inline-left').innerText = `⚪ ${skipped}`;
+
+  questions.forEach((q, index) => {
+    const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
+    if (!card) return;
+    const labels = card.querySelectorAll('.option-label');
+    const ua = userAnswers[index];
+
+    labels.forEach((label, optIdx) => {
+      const letter = LETTERS[optIdx];
+      label.style.pointerEvents = 'none';
+      label.classList.remove('group-hover:border-primary/50', 'group-hover:bg-blue-50/30', 'dark:group-hover:bg-blue-900/20');
+
+      if (letter === q.a) {
+        label.classList.add('option-correct');
+        if (!label.querySelector('.badge-correct')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full';
+          badge.textContent = '✓ सही';
+          label.appendChild(badge);
+        }
+      } else if (ua === letter && letter !== q.a) {
+        label.classList.add('option-wrong');
+        if (!label.querySelector('.badge-wrong')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full';
+          badge.textContent = '✗ आपका उत्तर';
+          label.appendChild(badge);
+        }
+      }
+    });
+  });
+
+  const btn = document.getElementById('submit-btn');
+  if (btn) {
+    btn.innerText = "✅ परीक्षा जमा की गई";
+    btn.disabled = true;
+    btn.classList.add('opacity-60', 'cursor-not-allowed');
+  }
+
+  scoreDisp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const secs = Math.floor((Date.now() - startTime) / 1000);
+  const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
+  let totalClicks = 0;
+  Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
+
+  const resultsRef = window.firebaseRef(window.firebaseDB, 'history_paper2027_results');
+  window.firebasePush(resultsRef, {
+    name: userName, event: "Test Submitted",
+    score, correct, wrong, unattempted: skipped, timeTaken: tTaken,
+    totalClicks,
+    ip: userIP, ipSource, location: userLocation,
+    deviceModel: deviceDetails.model || 'Unknown',
+    deviceDetails, behavioralData,
+    submitReason: reason,
+    timestamp: new Date().toLocaleString(), ts: Date.now(),
+    answers: userAnswers, clickHistory
+  }).catch(e => console.error("Save error:", e));
+
+  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel = function() {
+  ['start-screen','result-screen','quiz-screen'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('admin-screen').classList.remove('hidden');
+  window.loadAdminData();
+};
+
+window.loadAdminData = function() {
+  const tb = document.getElementById('admin-table-body');
+  tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">डेटा लोड हो रहा है...</td></tr>';
+  const dbRef = window.firebaseRef(window.firebaseDB, 'history_paper2027_results');
+  window.firebaseGet(dbRef).then(snapshot => {
+    if (!snapshot.exists()) {
+      tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">अभी तक कोई डेटा नहीं मिला।</td></tr>'; return;
+    }
+    globalAdminData = [];
+    snapshot.forEach(c => {
+      const val = c.val();
+      if (val && typeof val === 'object') {
+        val._key = c.key;
+        globalAdminData.push(val);
+      }
+    });
+    globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
+    renderAdminTable(globalAdminData);
+  }).catch(e => {
+    tb.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">त्रुटि: ${esc(e.message)}</td></tr>`;
+  });
+};
+
+function renderAdminTable(data) {
+  const tb = document.getElementById('admin-table-body');
+  let html = '';
+  data.forEach((d) => {
+    const originalIndex = globalAdminData.indexOf(d);
+    const eventBadge = d.event === 'Website Visit'
+      ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">विजिट</span>'
+      : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">परीक्षा</span>';
+    
+    const ts = d.behavioralData ? d.behavioralData.tabSwitches : 0;
+    const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
+    const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
+
+    html += `
+      <tr class="cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" onclick="openUserModal(${originalIndex})">
+        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.timestamp)}</td>
+        <td class="p-3">${eventBadge}</td>
+        <td class="p-3 font-bold text-gray-800 dark:text-gray-200">${esc(d.name)}</td>
+        <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+        <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
+        <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+        <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks || 0)}</td>
+        <td class="p-3 ${tsColor}">${ts}</td>
+        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(modelStr)}</td>
+      </tr>`;
+  });
+  tb.innerHTML = html;
+}
+
+window.filterAdminData = function() {
+  const query = document.getElementById('admin-search').value.toLowerCase();
+  const filtered = globalAdminData.filter(d => 
+    (d.name && d.name.toLowerCase().includes(query)) || 
+    (d.ip && d.ip.toLowerCase().includes(query)) ||
+    (d.deviceModel && d.deviceModel.toLowerCase().includes(query))
+  );
+  renderAdminTable(filtered);
+};
+
+window.openUserModal = function(index) {
+  currentModalUserIndex = index;
+  currentModalFilter = 'all';
+  renderUserModal();
+};
+
+window.renderUserModal = function() {
+  const user = globalAdminData[currentModalUserIndex];
+  if (!user) return;
+  const modal = document.getElementById('userModal');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  title.innerText = `फोरेंसिक: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : [];
+  let clickHist = user.clickHistory || {};
+  let correctList = [], wrongList = [];
+  let highConfusionCount = 0;
+
+  for (const [qi, clicks] of Object.entries(clickHist)) {
+    if (!Array.isArray(clicks) || clicks.length === 0) continue;
+    if (clicks.length >= 4) highConfusionCount++;
+  }
+
+  let questionsData = [];
+  if (user.event === 'Test Submitted' && answersArr.length) {
+    answersArr.forEach((ans, i) => {
+      const q = questions[i];
+      if (!q) return;
+      const qNum = i + 1;
+      const ch = clickHist[i] || [];
+      let status = 'skipped';
+      if (ans === q.a) { correctList.push(qNum); status = 'correct'; }
+      else if (ans) { wrongList.push(qNum); status = 'wrong'; }
+      
+      questionsData.push({ q, ans, qNum, status, ch });
+    });
+  }
+
+  const bd = user.behavioralData || { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+  const dd = user.deviceDetails || {};
+  const finalModel = user.deviceModel || dd.model || "Unknown Device";
+
+  let html = `
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-xl border border-blue-200 dark:border-blue-800 text-center">
+            <div class="text-xs text-blue-600 dark:text-blue-400 font-bold mb-1">टैब स्विच</div>
+            <div class="text-2xl font-black ${bd.tabSwitches > 2 ? 'text-red-500' : 'text-blue-700 dark:text-blue-300'}">${bd.tabSwitches}</div>
+        </div>
+        <div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-xl border border-orange-200 dark:border-orange-800 text-center">
+            <div class="text-xs text-orange-600 dark:text-orange-400 font-bold mb-1">राइट क्लिक</div>
+            <div class="text-2xl font-black text-orange-700 dark:text-orange-300">${bd.rightClicks}</div>
+        </div>
+        <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-xl border border-red-200 dark:border-red-800 text-center">
+            <div class="text-xs text-red-600 dark:text-red-400 font-bold mb-1">कॉपी प्रयास</div>
+            <div class="text-2xl font-black text-red-700 dark:text-red-300">${bd.copyAttempts}</div>
+        </div>
+        <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-xl border border-purple-200 dark:border-purple-800 text-center">
+            <div class="text-xs text-purple-600 dark:text-purple-400 font-bold mb-1">उच्च भ्रम</div>
+            <div class="text-2xl font-black text-purple-700 dark:text-purple-300">${highConfusionCount}</div>
+        </div>
+    </div>
+
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> नेटवर्क और स्थान</h4>
+      <div class="space-y-2 text-sm">
+        <p><b>IP:</b> <span class="font-mono bg-gray-200 dark:bg-gray-800 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p>
+        <p><b>स्थान:</b> ${esc(user.location)}</p>
+        <p><b>ISP/Org:</b> ${esc(dd.ipOrg || '-')}</p>
+        <p><b>कनेक्शन:</b> ${esc(dd.net || '-')}</p>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> डिवाइस और हार्डवेयर फोरेंसिक</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <p class="text-lg font-bold text-gray-800 dark:text-gray-200 col-span-1 md:col-span-2">मॉडल: <span class="text-primary">${esc(finalModel)}</span></p>
+        <p><b>प्लेटफ़ॉर्म:</b> ${esc(dd.platform || '-')}</p>
+        <p><b>स्क्रीन:</b> ${esc(dd.screen || '-')}</p>
+        <p><b>CPU कोर:</b> ${esc(dd.cores || '-')} | <b>RAM:</b> ${esc(dd.memory || '-')}</p>
+        <p><b>बैटरी:</b> ${esc(dd.battery || '-')}</p>
+        <p><b>भाषा:</b> ${esc(dd.lang || '-')} | <b>टाइमज़ोन:</b> ${esc(dd.tz || '-')}</p>
+        <p class="col-span-1 md:col-span-2"><b>GPU रेंडरर:</b> <span class="text-xs">${esc(dd.gpu || '-')}</span></p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+          <p class="text-xs mb-1 text-gray-500"><b>कैनवास हैश (इनकॉग्निटो डिटेक्शन):</b></p>
+          <div class="fingerprint-hash">${esc(dd.canvasHash || 'Not Collected')}</div>
+          <p class="text-xs mb-1 mt-2 text-gray-500"><b>ऑडियो हैश (हार्डवेयर ID):</b></p>
+          <div class="fingerprint-hash">${esc(dd.audioHash || 'Not Collected')}</div>
+      </div>
+    </div>
+  `;
+
+  if (user.event === 'Test Submitted') {
+    html += `
+      <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+            <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> प्रश्न-वार विवरण</h4>
+            <div class="flex gap-2 w-full md:w-auto">
+                <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'all' ? 'bg-primary text-white border-primary' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-transparent'}">सभी (${questionsData.length})</button>
+                <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'correct' ? 'bg-green-500 text-white border-green-500' : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-transparent'}">सही (${correctList.length})</button>
+                <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'wrong' ? 'bg-red-500 text-white border-red-500' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-transparent'}">गलत (${wrongList.length})</button>
+            </div>
+        </div>
+        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
+      </div>
+    `;
+  } else {
+    html += `<div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-300 font-semibold text-center">उपयोगकर्ता ने वेबसाइट देखी लेकिन परीक्षा शुरू/जमा नहीं की।</div>`;
+  }
+
+  body.innerHTML = html;
+  
+  if (user.event === 'Test Submitted') {
+      renderModalQuestions(questionsData);
+  }
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+window.setModalFilter = function(filterType) {
+    currentModalFilter = filterType;
+    window.renderUserModal(); 
+};
+
+function renderModalQuestions(allData) {
+    const container = document.getElementById('modal-questions-container');
+    if (!container) return;
+
+    let filteredData = allData;
+    if (currentModalFilter === 'correct') filteredData = allData.filter(d => d.status === 'correct');
+    else if (currentModalFilter === 'wrong') filteredData = allData.filter(d => d.status === 'wrong');
+    
+    filteredData.sort((a, b) => a.qNum - b.qNum);
+
+    if (filteredData.length === 0) {
+        container.innerHTML = '<p class="text-gray-500 text-center py-4">इस फ़िल्टर से कोई प्रश्न मेल नहीं खाता।</p>';
+        return;
+    }
+
+    let html = '';
+    filteredData.forEach(d => {
+        const { q, ans, qNum, status, ch } = d;
+        let statusBadge, rowBg, borderCol;
+        
+        if (status === 'correct') { statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ सही</span>`; rowBg = 'bg-green-50/50 dark:bg-green-900/10'; borderCol = 'border-green-200 dark:border-green-800'; }
+        else if (status === 'wrong') { statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ गलत</span>`; rowBg = 'bg-red-50/50 dark:bg-red-900/10'; borderCol = 'border-red-200 dark:border-red-800'; }
+        else { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 text-[10px] font-bold uppercase tracking-wider">छोड़ा</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; borderCol = 'border-gray-200 dark:border-gray-700'; }
+
+        let clickTraceStr = '—';
+        let timeSpentStr = '';
+        let isHigh = false;
+
+        if (ch.length) {
+            isHigh = ch.length >= 4;
+            const firstTime = ch[0].time;
+            const lastTime = ch[ch.length - 1].time;
+            timeSpentStr = `<span class="text-[10px] bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-gray-600 dark:text-gray-300">⏱️ ${lastTime - firstTime}s खर्च</span>`;
+            
+            clickTraceStr = ch.map(c => {
+                const isObj = typeof c === 'object';
+                const opt = isObj ? c.opt : c;
+                const time = isObj ? ` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>` : '';
+                return `<span class="inline-block bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`;
+            }).join(' <span class="text-gray-400">➔</span> ');
+        }
+
+        html += `
+        <div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-2">
+                <div class="font-bold text-gray-800 dark:text-gray-100 text-sm md:text-base leading-snug">प्रश्न ${qNum}. ${fmtQuestion(q.q)}</div>
+                <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                    ${statusBadge}
+                    ${timeSpentStr}
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+                <div class="text-gray-600 dark:text-gray-400">
+                    <b>आपका उत्तर:</b> ${ans ? `<span class="${status === 'wrong' ? 'hl-wrong' : 'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>` : '<span class="italic text-gray-400">नहीं किया</span>'}
+                </div>
+                <div class="text-gray-600 dark:text-gray-400">
+                    <b>सही उत्तर:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span>
+                </div>
+            </div>
+
+            <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                <div class="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap items-center gap-1">
+                    <b>क्लिक ट्रेस:</b> ${clickTraceStr}
+                </div>
+                ${isHigh ? `<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ उच्च अनुमान / भ्रम</span>` : ''}
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+window.closeModal = function() {
+  const modal = document.getElementById('userModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+};
+
+window.exportToCSV = function() {
+    if (globalAdminData.length === 0) return alert("निर्यात के लिए कोई डेटा नहीं!");
+    let csvContent = "data:text/csv;charset=utf-8,दिनांक,घटना,नाम,स्कोर,सही,गलत,छोड़े,क्लिक,टैबस्विच,समय,IP,स्थान,डिवाइस\n";
+    globalAdminData.forEach(row => {
+        const escapedName = `"${row.name}"`;
+        const ts = row.behavioralData ? row.behavioralData.tabSwitches : 0;
+        const model = row.deviceModel || (row.deviceDetails ? row.deviceDetails.model : 'Unknown');
+        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},${row.location},${model}\n`;
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "history_paper2027_forensics.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
