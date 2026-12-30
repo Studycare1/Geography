@@ -462,14 +462,7 @@ window.onerror = function(msg, url, line, col) {
   function renderUserBadge() {
     if (!studentName) { userBadgeWrap.innerHTML = ''; return; }
     userBadgeWrap.innerHTML =
-      '<div class="user-badge">👤 ' + studentName +
-      ' <span class="change-link" id="changeNameLink">बदलें</span></div>';
-    const link = document.getElementById('changeNameLink');
-    if (link) link.onclick = () => {
-      nameInput.value = studentName;
-      nameModal.classList.remove('hidden');
-      setTimeout(() => nameInput.focus(), 100);
-    };
+      '<div class="user-badge">👤 ' + escapeHtml(studentName) + '</div>';
   }
 
   /* ===== Home ===== */
