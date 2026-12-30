@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyCare - 12th Geography (BSEB) MCQ Test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="brand">
+    <h1>📚 StudyCare</h1>
+    <p>12th Geography (BSEB) — Chapterwise MCQ Test</p>
+  </div>
+
+  <!-- Home Screen -->
+  <div id="home-screen">
+    <h2>अध्याय चुनें (Select Chapter)</h2>
+    <div class="chapter-list" id="chapterList"></div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quiz-screen" class="hidden">
+    <div class="progress" id="progress"></div>
+    <div class="question-box">
+      <div class="question-text" id="questionText"></div>
+      <div id="optionsBox"></div>
+      <div class="explanation hidden" id="explanationBox"></div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-secondary" id="prevBtn">⬅️ पिछला</button>
+      <button class="btn btn-primary" id="nextBtn">अगला ➡️</button>
+      <button class="btn btn-success" id="submitBtn">✅ Submit</button>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="result-screen" class="hidden">
+    <div class="score-box">
+      <h2 id="scoreText"></h2>
+      <p id="scoreSubtext"></p>
+      <div class="nav-btns" style="margin-top:20px">
+        <button class="btn btn-primary" id="retryBtn">🔄 फिर से करें</button>
+        <button class="btn btn-secondary" id="homeBtn">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
