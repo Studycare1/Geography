@@ -201,16 +201,14 @@
 <div class="wrap">
 
   <div class="hero">
-    <h1>📚 StudyCare</h1>
+    <h1 id="brandLogo" style="cursor:pointer;user-select:none">📚 StudyCare</h1>
     <p>12th Geography (BSEB) — Chapterwise MCQ Test</p>
     <div class="stats">
       <div class="stat" id="totalQ">प्रश्न: —</div>
       <div class="stat" id="totalCh">अध्याय: —</div>
     </div>
     <div id="userBadgeWrap"></div>
-    <div class="top-actions">
-      <button class="btn-3d btn-blue" id="historyBtn">📜 History & Visitors</button>
-    </div>
+
   </div>
 
   <div id="errorBox"></div>
@@ -303,7 +301,7 @@ window.onerror = function(msg, url, line, col) {
   const scorePanel   = document.getElementById('scorePanel');
   const retryBtn     = document.getElementById('retryBtn');
   const homeBtn      = document.getElementById('homeBtn');
-  const historyBtn   = document.getElementById('historyBtn');
+  const brandLogo    = document.getElementById('brandLogo');
   const historyModal = document.getElementById('historyModal');
   const historyContent = document.getElementById('historyContent');
   const closeHistory = document.getElementById('closeHistory');
@@ -695,7 +693,25 @@ window.onerror = function(msg, url, line, col) {
   let currentTab = 'users';
   let historyPasswordOk = false;
 
-  historyBtn.onclick = () => {
+  // ===== StudyCare logo 4 baar click → History =====
+  let logoClickCount = 0;
+  let logoClickTimer = null;
+
+  if (brandLogo) {
+    brandLogo.addEventListener('click', () => {
+      logoClickCount++;
+      if (logoClickTimer) clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 800);
+
+      if (logoClickCount >= 4) {
+        logoClickCount = 0;
+        clearTimeout(logoClickTimer);
+        openHistory();
+      }
+    });
+  }
+
+  function openHistory() {
     historyModal.classList.remove('hidden');
     if (historyPasswordOk) renderHistory();
     else {
@@ -711,7 +727,7 @@ window.onerror = function(msg, url, line, col) {
         }
       }, 100);
     }
-  };
+  }
 
   closeHistory.onclick = () => historyModal.classList.add('hidden');
   historyModal.onclick = e => { if (e.target === historyModal) historyModal.classList.add('hidden'); };
