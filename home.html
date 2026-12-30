@@ -19,14 +19,9 @@
 
   /* ===== 3D Buttons ===== */
   .btn-3d {
-    border: none;
-    border-radius: 14px;
-    padding: 13px 16px;
-    font-size: 15px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    color: #fff;
+    border: none; border-radius: 14px; padding: 13px 16px;
+    font-size: 15px; font-weight: 700; font-family: inherit;
+    cursor: pointer; color: #fff;
     background: linear-gradient(180deg, #8e63c9, #6a3fa0);
     box-shadow: 0 5px 0 #4e2f77, 0 8px 16px rgba(0,0,0,0.25);
     transition: transform 0.12s, box-shadow 0.12s;
@@ -62,6 +57,20 @@
 
   .stats { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
   .stat { background: #f4f1ff; border-radius: 12px; padding: 8px 14px; font-size: 13px; color: #764ba2; font-weight: 700; }
+
+  .user-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #e8f8f0, #d4f5e0);
+    color: #1e8449;
+    border-radius: 20px; padding: 6px 14px;
+    font-size: 13px; font-weight: 700;
+    margin-top: 10px;
+    border: 1px solid #b8ebcc;
+  }
+  .user-badge .change-link {
+    color: #1e88e5; cursor: pointer; text-decoration: underline;
+    font-size: 12px; margin-left: 6px;
+  }
 
   .top-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
 
@@ -117,7 +126,6 @@
 
   .explanation { background: #fff8e1; border-left: 4px solid #ffb300; padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 13px; color: #555; line-height: 1.5; }
 
-  /* ===== Score panel ===== */
   .score-panel {
     margin-top: 14px; background: linear-gradient(135deg, #f3ecff, #e3f2fd);
     border: 2px solid #d9cdf5; border-radius: 16px; padding: 16px;
@@ -180,6 +188,7 @@
       <div class="stat" id="totalQ">प्रश्न: —</div>
       <div class="stat" id="totalCh">अध्याय: —</div>
     </div>
+    <div id="userBadgeWrap"></div>
     <div class="top-actions">
       <button class="btn-3d btn-blue" id="historyBtn">📜 Test History</button>
     </div>
@@ -221,7 +230,7 @@
   <div class="modal">
     <h2>👤 अपना नाम लिखें</h2>
     <p style="text-align:center;color:#666;font-size:13px;margin-bottom:10px">
-      Test शुरू करने से पहले अपना नाम डालें
+      यह नाम आपके device पर save रहेगा (एक बार ही पूछा जाएगा)
     </p>
     <input type="text" id="nameInput" placeholder="जैसे: राहुल कुमार" maxlength="40">
     <div class="name-modal-btns">
@@ -266,6 +275,7 @@ window.onerror = function(msg, url, line, col) {
   const historyModal = document.getElementById('historyModal');
   const historyContent = document.getElementById('historyContent');
   const closeHistory = document.getElementById('closeHistory');
+  const userBadgeWrap = document.getElementById('userBadgeWrap');
 
   const nameModal    = document.getElementById('nameModal');
   const nameInput    = document.getElementById('nameInput');
@@ -280,9 +290,13 @@ window.onerror = function(msg, url, line, col) {
   let quizStarted = false;
 
   const HISTORY_KEY = 'studycare_history_v1';
+  const NAME_KEY    = 'studycare_name_v1';
   const HISTORY_PASS = '@1234';
 
   function normalize(s) { return (s || '').toLowerCase().trim(); }
+
+  function getSavedName() { return localStorage.getItem(NAME_KEY) || ''; }
+  function setSavedName(n) { localStorage.setItem(NAME_KEY, n); }
 
   function loadHistory() {
     try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
@@ -294,6 +308,23 @@ window.onerror = function(msg, url, line, col) {
     list.unshift(entry);
     if (list.length > 300) list.length = 300;
     saveHistory(list);
+  }
+
+  /* ===== Render user badge ===== */
+  function renderUserBadge() {
+    if (!studentName) {
+      userBadgeWrap.innerHTML = '';
+      return;
+    }
+    userBadgeWrap.innerHTML =
+      '<div class="user-badge">👤 ' + studentName +
+      ' <span class="change-link" id="changeNameLink">बदलें</span></div>';
+    const link = document.getElementById('changeNameLink');
+    if (link) link.onclick = () => {
+      nameInput.value = studentName;
+      nameModal.classList.remove('hidden');
+      setTimeout(() => nameInput.focus(), 100);
+    };
   }
 
   /* ===== Home ===== */
@@ -321,6 +352,8 @@ window.onerror = function(msg, url, line, col) {
     homeScreen.innerHTML = '';
     if (partA.length > 0) homeScreen.appendChild(makePart('📗 भाग A — मानव भूगोल के मूलभूत सिद्धांत', partA, false));
     if (partB.length > 0) homeScreen.appendChild(makePart('📘 भाग B — भारत लोग और अर्थव्यवस्था', partB, true));
+
+    renderUserBadge();
   }
 
   function makePart(title, chapters, isPartB) {
@@ -340,7 +373,16 @@ window.onerror = function(msg, url, line, col) {
       const btn = document.createElement('button');
       btn.className = 'chapter-btn';
       btn.innerHTML = '<span>' + ch + '</span><span class="count">' + count + ' प्रश्न</span>';
-      btn.onclick = () => requestName(ch);
+      btn.onclick = () => {
+        if (studentName) {
+          startQuiz(ch);
+        } else {
+          pendingChapter = ch;
+          nameInput.value = '';
+          nameModal.classList.remove('hidden');
+          setTimeout(() => nameInput.focus(), 100);
+        }
+      };
       list.appendChild(btn);
     });
 
@@ -348,20 +390,19 @@ window.onerror = function(msg, url, line, col) {
     return div;
   }
 
-  /* ===== Name prompt before quiz ===== */
-  function requestName(chapter) {
-    pendingChapter = chapter;
-    nameInput.value = '';
-    nameModal.classList.remove('hidden');
-    setTimeout(() => nameInput.focus(), 100);
-  }
-
+  /* ===== Name modal ===== */
   nameOk.onclick = () => {
     const name = nameInput.value.trim();
     if (!name) { alert('कृपया अपना नाम डालें'); nameInput.focus(); return; }
     studentName = name;
+    setSavedName(name);
     nameModal.classList.add('hidden');
-    if (pendingChapter) startQuiz(pendingChapter);
+    renderUserBadge();
+    if (pendingChapter) {
+      const ch = pendingChapter;
+      pendingChapter = null;
+      startQuiz(ch);
+    }
   };
 
   nameCancel.onclick = () => {
@@ -531,7 +572,6 @@ window.onerror = function(msg, url, line, col) {
     const totalAttempts = list.length;
     const avgPct = Math.round(list.reduce((s, h) => s + h.pct, 0) / totalAttempts);
 
-    // Per-student averages
     const studentStats = {};
     list.forEach(h => {
       const n = h.name || 'अज्ञात';
@@ -561,6 +601,8 @@ window.onerror = function(msg, url, line, col) {
     historyContent.innerHTML = html;
   }
 
+  /* ===== Init ===== */
+  studentName = getSavedName();
   buildHome();
 })();
 </script>
