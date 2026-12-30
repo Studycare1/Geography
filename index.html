@@ -364,6 +364,54 @@ window.onerror = function(msg, url, line, col) {
     return '#' + Math.abs(h).toString(16).padStart(8, '0');
   }
 
+  function detectDeviceModel(ua) {
+    // Android: SM-A125F, Redmi Note 9, etc.
+    let m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/i);
+    if (m) return m[1].trim();
+
+    // iPhone
+    m = ua.match(/iPhone\s*OS\s*([\d_]+)/i);
+    if (m) return 'iPhone (iOS ' + m[1].replace(/_/g, '.') + ')';
+
+    // iPad
+    m = ua.match(/iPad[^;]*;\s*CPU\s*OS\s*([\d_]+)/i);
+    if (m) return 'iPad (iOS ' + m[1].replace(/_/g, '.') + ')';
+
+    // Windows
+    if (/Windows NT 10/.test(ua)) return 'Windows 10/11 PC';
+    if (/Windows NT 6\.3/.test(ua)) return 'Windows 8.1 PC';
+    if (/Windows NT 6\.1/.test(ua)) return 'Windows 7 PC';
+
+    // Mac
+    if (/Macintosh/.test(ua)) return 'Mac';
+
+    // Linux
+    if (/Linux/.test(ua) && !/Android/.test(ua)) return 'Linux PC';
+
+    return 'Unknown Device';
+  }
+
+  function detectOS(ua) {
+    let m = ua.match(/Android\s*([\d.]+)/i);
+    if (m) return 'Android ' + m[1];
+    m = ua.match(/iPhone\s*OS\s*([\d_]+)/i);
+    if (m) return 'iOS ' + m[1].replace(/_/g, '.');
+    m = ua.match(/Windows NT ([\d.]+)/i);
+    if (m) return 'Windows NT ' + m[1];
+    if (/Mac OS X/.test(ua)) return 'macOS';
+    if (/Linux/.test(ua)) return 'Linux';
+    return 'Unknown OS';
+  }
+
+  function detectBrowser(ua) {
+    if (/Edg\//.test(ua)) return 'Edge';
+    if (/OPR\//.test(ua) || /Opera/.test(ua)) return 'Opera';
+    if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) return 'Chrome';
+    if (/Firefox\//.test(ua)) return 'Firefox';
+    if (/Safari\//.test(ua) && !/Chrome/.test(ua)) return 'Safari';
+    return 'Unknown Browser';
+  }
+
   function getDeviceInfo() {
     if (deviceInfoCache) return Promise.resolve(deviceInfoCache);
 
@@ -372,29 +420,21 @@ window.onerror = function(msg, url, line, col) {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     const lang = navigator.language || '';
     const platform = navigator.platform || '';
-    const hashBase = ua + '|' + screenStr + '|' + tz + '|' + lang + '|' + platform;
+
+    const model = detectDeviceModel(ua);
+    const os = detectOS(ua);
+    const browser = detectBrowser(ua);
+
+    // stable fingerprint: model + OS + browser + screen + tz
+    const hashBase = model + '|' + os + '|' + browser + '|' + screenStr + '|' + tz;
     const deviceHash = simpleHash(hashBase);
+
+    const base = { deviceHash, ua, screen: screenStr, tz, lang, platform, model, os, browser, at: new Date().toISOString() };
 
     return fetch('https://api.ipify.org?format=json')
       .then(r => r.json())
-      .then(d => {
-        deviceInfoCache = {
-          ip: d.ip || 'unknown',
-          deviceHash,
-          ua, screen: screenStr, tz, lang, platform,
-          at: new Date().toISOString()
-        };
-        return deviceInfoCache;
-      })
-      .catch(() => {
-        deviceInfoCache = {
-          ip: 'unknown',
-          deviceHash,
-          ua, screen: screenStr, tz, lang, platform,
-          at: new Date().toISOString()
-        };
-        return deviceInfoCache;
-      });
+      .then(d => { deviceInfoCache = Object.assign({ ip: d.ip || 'unknown' }, base); return deviceInfoCache; })
+      .catch(() => { deviceInfoCache = Object.assign({ ip: 'unknown' }, base); return deviceInfoCache; });
   }
 
   /* ===== Visitor registration (ek device ek baar) ===== */
