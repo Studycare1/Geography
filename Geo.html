@@ -17,7 +17,6 @@
 
   .wrap { max-width: 760px; margin: 0 auto; }
 
-  /* ===== 3D Buttons ===== */
   .btn-3d {
     border: none; border-radius: 14px; padding: 13px 16px;
     font-size: 15px; font-weight: 700; font-family: inherit;
@@ -43,7 +42,6 @@
   .btn-gray:hover { box-shadow: 0 7px 0 #5a6474, 0 10px 18px rgba(0,0,0,0.28); }
   .btn-gray:active { box-shadow: 0 1px 0 #5a6474, 0 3px 6px rgba(0,0,0,0.25); }
 
-  /* ===== Hero ===== */
   .hero {
     background: rgba(255,255,255,0.96);
     border-radius: 20px;
@@ -67,14 +65,10 @@
     margin-top: 10px;
     border: 1px solid #b8ebcc;
   }
-  .user-badge .change-link {
-    color: #1e88e5; cursor: pointer; text-decoration: underline;
-    font-size: 12px; margin-left: 6px;
-  }
+  .user-badge .change-link { color: #1e88e5; cursor: pointer; text-decoration: underline; font-size: 12px; margin-left: 6px; }
 
   .top-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
 
-  /* ===== Part / Chapter ===== */
   .part { background: rgba(255,255,255,0.96); border-radius: 20px; padding: 16px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); margin-bottom: 18px; }
   .part-title {
     font-size: 18px; font-weight: 700; color: #fff; padding: 10px 14px;
@@ -99,7 +93,6 @@
   .part.b .chapter-btn:active { box-shadow: 0 1px 0 #b8dcfa; }
   .part.b .chapter-btn .count { background: #1e88e5; }
 
-  /* ===== Quiz ===== */
   #quiz-screen, #result-screen { background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 14px 40px rgba(0,0,0,0.25); }
 
   .chapter-title {
@@ -145,15 +138,14 @@
   .loading { text-align: center; padding: 30px; color: #fff; font-size: 16px; }
   .error-box { background: #e74c3c; color: #fff; padding: 12px; border-radius: 10px; font-size: 14px; margin-bottom: 12px; }
 
-  /* ===== Modals ===== */
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.55);
     display: flex; align-items: center; justify-content: center;
     z-index: 999; padding: 16px;
   }
   .modal {
-    background: #fff; border-radius: 20px; max-width: 600px; width: 100%;
-    max-height: 85vh; overflow-y: auto; padding: 20px;
+    background: #fff; border-radius: 20px; max-width: 640px; width: 100%;
+    max-height: 88vh; overflow-y: auto; padding: 20px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.4);
   }
   .modal h2 { color: #764ba2; margin-bottom: 12px; text-align: center; }
@@ -162,20 +154,51 @@
     border-radius: 10px; font-size: 15px; margin-bottom: 12px; font-family: inherit;
   }
   .modal input:focus { outline: none; border-color: #764ba2; }
-  .history-item {
-    background: #f8f6ff; border: 1px solid #e6ddff; border-radius: 12px;
-    padding: 10px 12px; margin-bottom: 8px; font-size: 13px; color: #333;
-  }
-  .history-item b { color: #764ba2; }
+  .close-x { float: right; font-size: 22px; cursor: pointer; color: #999; }
+
   .history-summary {
     background: #e3f2fd; border-radius: 12px; padding: 12px;
     margin-bottom: 12px; font-size: 14px; color: #1565c0;
     font-weight: 600; text-align: center;
   }
-  .close-x { float: right; font-size: 22px; cursor: pointer; color: #999; }
+  .history-item {
+    background: #f8f6ff; border: 1px solid #e6ddff; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 8px; font-size: 13px; color: #333;
+  }
+  .history-item b { color: #764ba2; }
+
+  .clickable {
+    cursor: pointer; transition: transform 0.12s, background 0.2s;
+  }
+  .clickable:hover { background: #efe6ff; transform: translateY(-1px); }
+
+  .user-card {
+    background: #f8f6ff; border: 1px solid #e6ddff; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 13px; color: #333;
+  }
+  .user-card:hover { background: #efe6ff; border-color: #764ba2; }
+  .user-card .u-name { font-weight: 700; color: #764ba2; }
+  .user-card .u-meta { color: #666; font-size: 12px; margin-top: 2px; }
+  .user-card .u-stats { text-align: right; font-size: 12px; color: #444; flex-shrink: 0; }
+
+  .device-info {
+    background: #eef7ff; border: 1px solid #cde4fa; border-radius: 8px;
+    padding: 8px 10px; margin-top: 6px; font-size: 12px; color: #1565c0;
+    word-break: break-all; line-height: 1.5;
+  }
 
   .name-modal-btns { display: flex; gap: 10px; margin-top: 4px; }
   .name-modal-btns .btn-3d { flex: 1; }
+
+  .tab-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn {
+    flex: 1; padding: 8px; border-radius: 10px; border: 2px solid #d9cdf5;
+    background: #f8f6ff; color: #764ba2; font-weight: 700; font-size: 13px;
+    cursor: pointer; font-family: inherit; min-width: 100px;
+  }
+  .tab-btn.active { background: #764ba2; color: #fff; border-color: #764ba2; }
 </style>
 </head>
 <body>
@@ -190,7 +213,7 @@
     </div>
     <div id="userBadgeWrap"></div>
     <div class="top-actions">
-      <button class="btn-3d btn-blue" id="historyBtn">📜 Test History</button>
+      <button class="btn-3d btn-blue" id="historyBtn">📜 History & Visitors</button>
     </div>
   </div>
 
@@ -244,8 +267,21 @@
 <div id="historyModal" class="modal-overlay hidden">
   <div class="modal">
     <span class="close-x" id="closeHistory">✖</span>
-    <h2>📜 Test History</h2>
+    <h2>📜 History & Visitors</h2>
+    <div class="tab-row">
+      <button class="tab-btn active" id="tabUsers">👥 Users</button>
+      <button class="tab-btn" id="tabTests">📝 Tests</button>
+    </div>
     <div id="historyContent"></div>
+  </div>
+</div>
+
+<!-- User Detail Modal -->
+<div id="userDetailModal" class="modal-overlay hidden">
+  <div class="modal">
+    <span class="close-x" id="closeUserDetail">✖</span>
+    <h2 id="userDetailTitle">👤 User</h2>
+    <div id="userDetailContent"></div>
   </div>
 </div>
 
@@ -276,6 +312,13 @@ window.onerror = function(msg, url, line, col) {
   const historyContent = document.getElementById('historyContent');
   const closeHistory = document.getElementById('closeHistory');
   const userBadgeWrap = document.getElementById('userBadgeWrap');
+  const tabUsers     = document.getElementById('tabUsers');
+  const tabTests     = document.getElementById('tabTests');
+
+  const userDetailModal = document.getElementById('userDetailModal');
+  const closeUserDetail = document.getElementById('closeUserDetail');
+  const userDetailTitle = document.getElementById('userDetailTitle');
+  const userDetailContent = document.getElementById('userDetailContent');
 
   const nameModal    = document.getElementById('nameModal');
   const nameInput    = document.getElementById('nameInput');
@@ -289,12 +332,13 @@ window.onerror = function(msg, url, line, col) {
   let studentName = '';
   let quizStarted = false;
 
-  const HISTORY_KEY = 'studycare_history_v1';
+  const HISTORY_KEY = 'studycare_history_v2';
   const NAME_KEY    = 'studycare_name_v1';
   const HISTORY_PASS = '@1234';
 
-  function normalize(s) { return (s || '').toLowerCase().trim(); }
+  let deviceInfoCache = null;
 
+  function normalize(s) { return (s || '').toLowerCase().trim(); }
   function getSavedName() { return localStorage.getItem(NAME_KEY) || ''; }
   function setSavedName(n) { localStorage.setItem(NAME_KEY, n); }
 
@@ -306,16 +350,80 @@ window.onerror = function(msg, url, line, col) {
   function pushHistory(entry) {
     const list = loadHistory();
     list.unshift(entry);
-    if (list.length > 300) list.length = 300;
+    if (list.length > 500) list.length = 500;
     saveHistory(list);
+  }
+
+  /* ===== Device Info (IP + model + hash) ===== */
+  function simpleHash(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h << 5) - h) + str.charCodeAt(i);
+      h |= 0;
+    }
+    return '#' + Math.abs(h).toString(16).padStart(8, '0');
+  }
+
+  function getDeviceInfo() {
+    if (deviceInfoCache) return Promise.resolve(deviceInfoCache);
+
+    const ua = navigator.userAgent || '';
+    const screenStr = (screen.width || 0) + 'x' + (screen.height || 0);
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const lang = navigator.language || '';
+    const platform = navigator.platform || '';
+    const hashBase = ua + '|' + screenStr + '|' + tz + '|' + lang + '|' + platform;
+    const deviceHash = simpleHash(hashBase);
+
+    return fetch('https://api.ipify.org?format=json')
+      .then(r => r.json())
+      .then(d => {
+        deviceInfoCache = {
+          ip: d.ip || 'unknown',
+          deviceHash,
+          ua, screen: screenStr, tz, lang, platform,
+          at: new Date().toISOString()
+        };
+        return deviceInfoCache;
+      })
+      .catch(() => {
+        deviceInfoCache = {
+          ip: 'unknown',
+          deviceHash,
+          ua, screen: screenStr, tz, lang, platform,
+          at: new Date().toISOString()
+        };
+        return deviceInfoCache;
+      });
+  }
+
+  /* ===== Visitor registration (ek device ek baar) ===== */
+  function registerVisitor() {
+    getDeviceInfo().then(info => {
+      const list = loadHistory();
+      const exists = list.some(h => h.deviceHash === info.deviceHash);
+      if (!exists) {
+        list.push({
+          type: 'visit',
+          name: getSavedName() || 'Visitor',
+          chapter: '(visit)',
+          score: 0, total: 0, pct: 0,
+          wrong: 0, unattempted: 0,
+          time: new Date().toLocaleString('hi-IN'),
+          isoTime: new Date().toISOString(),
+          ip: info.ip,
+          deviceHash: info.deviceHash,
+          device: info
+        });
+        if (list.length > 500) list.length = 500;
+        saveHistory(list);
+      }
+    });
   }
 
   /* ===== Render user badge ===== */
   function renderUserBadge() {
-    if (!studentName) {
-      userBadgeWrap.innerHTML = '';
-      return;
-    }
+    if (!studentName) { userBadgeWrap.innerHTML = ''; return; }
     userBadgeWrap.innerHTML =
       '<div class="user-badge">👤 ' + studentName +
       ' <span class="change-link" id="changeNameLink">बदलें</span></div>';
@@ -374,9 +482,8 @@ window.onerror = function(msg, url, line, col) {
       btn.className = 'chapter-btn';
       btn.innerHTML = '<span>' + ch + '</span><span class="count">' + count + ' प्रश्न</span>';
       btn.onclick = () => {
-        if (studentName) {
-          startQuiz(ch);
-        } else {
+        if (studentName) startQuiz(ch);
+        else {
           pendingChapter = ch;
           nameInput.value = '';
           nameModal.classList.remove('hidden');
@@ -404,15 +511,8 @@ window.onerror = function(msg, url, line, col) {
       startQuiz(ch);
     }
   };
-
-  nameCancel.onclick = () => {
-    nameModal.classList.add('hidden');
-    pendingChapter = null;
-  };
-
-  nameInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') nameOk.click();
-  });
+  nameCancel.onclick = () => { nameModal.classList.add('hidden'); pendingChapter = null; };
+  nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') nameOk.click(); });
 
   /* ===== Quiz ===== */
   function startQuiz(chapter) {
@@ -518,23 +618,28 @@ window.onerror = function(msg, url, line, col) {
     const unattempted = userAnswers.filter(a => a === null).length;
     const wrong = total - score - unattempted;
 
-    const entry = {
-      name: studentName,
-      chapter: currentChapter,
-      score, total, pct,
-      wrong, unattempted,
-      time: new Date().toLocaleString('hi-IN')
-    };
-    pushHistory(entry);
-
     scorePanel.classList.remove('hidden');
     scorePanel.innerHTML =
       '<h3>' + score + ' / ' + total + '</h3>' +
       '<p>👤 <b>' + studentName + '</b></p>' +
       '<p>सही: <b>' + score + '</b> | गलत: <b>' + wrong + '</b> | छोड़े: <b>' + unattempted + '</b></p>' +
       '<span class="badge">स्कोर: ' + pct + '%</span>';
-
     scorePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    getDeviceInfo().then(info => {
+      pushHistory({
+        type: 'test',
+        name: studentName,
+        chapter: currentChapter,
+        score, total, pct,
+        wrong, unattempted,
+        time: new Date().toLocaleString('hi-IN'),
+        isoTime: new Date().toISOString(),
+        ip: info.ip,
+        deviceHash: info.deviceHash,
+        device: info
+      });
+    });
   };
 
   homeBtn.onclick = () => {
@@ -546,64 +651,186 @@ window.onerror = function(msg, url, line, col) {
   retryBtn.onclick = () => startQuiz(currentChapter);
 
   /* ===== History ===== */
+  let currentTab = 'users';
+  let historyPasswordOk = false;
+
   historyBtn.onclick = () => {
     historyModal.classList.remove('hidden');
-    historyContent.innerHTML = '<p style="text-align:center;color:#666">Password डालें...</p>';
-    setTimeout(() => {
-      const pass = prompt('History देखने के लिए password डालें:');
-      if (pass === HISTORY_PASS) renderHistory();
-      else {
-        historyModal.classList.add('hidden');
-        if (pass !== null) alert('❌ गलत password');
-      }
-    }, 100);
+    if (historyPasswordOk) renderHistory();
+    else {
+      historyContent.innerHTML = '<p style="text-align:center;color:#666">Password डालें...</p>';
+      setTimeout(() => {
+        const pass = prompt('History देखने के लिए password डालें:');
+        if (pass === HISTORY_PASS) {
+          historyPasswordOk = true;
+          renderHistory();
+        } else {
+          historyModal.classList.add('hidden');
+          if (pass !== null) alert('❌ गलत password');
+        }
+      }, 100);
+    }
   };
 
   closeHistory.onclick = () => historyModal.classList.add('hidden');
-  historyModal.onclick = (e) => { if (e.target === historyModal) historyModal.classList.add('hidden'); };
+  historyModal.onclick = e => { if (e.target === historyModal) historyModal.classList.add('hidden'); };
+
+  tabUsers.onclick = () => { currentTab = 'users'; tabUsers.classList.add('active'); tabTests.classList.remove('active'); renderHistory(); };
+  tabTests.onclick = () => { currentTab = 'tests'; tabTests.classList.add('active'); tabUsers.classList.remove('active'); renderHistory(); };
 
   function renderHistory() {
     const list = loadHistory();
+
+    if (currentTab === 'users') renderUsers(list);
+    else renderTests(list);
+  }
+
+  function renderUsers(list) {
     if (list.length === 0) {
-      historyContent.innerHTML = '<p style="text-align:center;color:#666">अभी कोई test history नहीं है।</p>';
+      historyContent.innerHTML = '<p style="text-align:center;color:#666">अभी कोई data नहीं है।</p>';
       return;
     }
 
-    const totalAttempts = list.length;
-    const avgPct = Math.round(list.reduce((s, h) => s + h.pct, 0) / totalAttempts);
+    // Group by deviceHash, and separately by name for test users
+    const users = {};
+    const visitors = {};
 
-    const studentStats = {};
     list.forEach(h => {
-      const n = h.name || 'अज्ञात';
-      if (!studentStats[n]) studentStats[n] = { attempts: 0, sumPct: 0 };
-      studentStats[n].attempts++;
-      studentStats[n].sumPct += h.pct;
+      if (h.type === 'visit') {
+        const key = h.deviceHash || 'unknown';
+        if (!visitors[key]) visitors[key] = { info: h, visits: 0 };
+        visitors[key].visits++;
+      } else {
+        const name = h.name || 'अज्ञात';
+        if (!users[name]) users[name] = { tests: 0, sumPct: 0, devices: new Set(), last: h };
+        users[name].tests++;
+        users[name].sumPct += h.pct;
+        if (h.deviceHash) users[name].devices.add(h.deviceHash);
+        users[name].last = h;
+      }
     });
 
-    let html = '<div class="history-summary">📊 कुल Tests: ' + totalAttempts + ' | औसत स्कोर: ' + avgPct + '%</div>';
+    let html = '';
 
-    html += '<div style="margin-bottom:12px;font-size:13px;color:#444"><b>👥 Students:</b><br>';
-    Object.entries(studentStats).forEach(([name, st]) => {
-      const avg = Math.round(st.sumPct / st.attempts);
-      html += '<span style="display:inline-block;background:#f4f1ff;border-radius:10px;padding:4px 10px;margin:3px 4px 3px 0">' +
-              name + ' — ' + st.attempts + ' tests, avg ' + avg + '%</span>';
+    // Users (test-takers)
+    const userNameKeys = Object.keys(users).sort((a, b) => users[b].tests - users[a].tests);
+    if (userNameKeys.length > 0) {
+      html += '<div class="history-summary">👥 Total Users: ' + userNameKeys.length + ' | 📝 Total Tests: ' +
+              list.filter(h => h.type === 'test').length + '</div>';
+      html += '<h3 style="font-size:15px;color:#764ba2;margin:10px 0 8px">👤 Users (click to view full detail)</h3>';
+      userNameKeys.forEach(name => {
+        const u = users[name];
+        const avg = Math.round(u.sumPct / u.tests);
+        html += '<div class="user-card" data-name="' + escapeHtml(name) + '">' +
+          '<div><div class="u-name">👤 ' + escapeHtml(name) + '</div>' +
+          '<div class="u-meta">Devices: ' + u.devices.size + ' | Last: ' + escapeHtml(u.last.time) + '</div></div>' +
+          '<div class="u-stats">' + u.tests + ' tests<br><b>' + avg + '%</b> avg</div></div>';
+      });
+    }
+
+    // Visitors (devices)
+    const visitorKeys = Object.keys(visitors);
+    if (visitorKeys.length > 0) {
+      html += '<h3 style="font-size:15px;color:#1565c0;margin:16px 0 8px">👣 Visitors (Devices)</h3>';
+      visitorKeys.forEach(key => {
+        const v = visitors[key];
+        const d = v.info.device || {};
+        html += '<div class="history-item">' +
+          '🌐 IP: <b>' + escapeHtml(v.info.ip || 'unknown') + '</b> | Hash: <b>' + escapeHtml(v.info.deviceHash || '-') + '</b><br>' +
+          '📱 ' + escapeHtml(d.screen || '-') + ' | ' + escapeHtml(d.platform || '-') + '<br>' +
+          '🌍 TZ: ' + escapeHtml(d.tz || '-') + ' | Lang: ' + escapeHtml(d.lang || '-') + '<br>' +
+          '<span style="color:#888;font-size:12px">Visits: ' + v.visits + ' | First: ' + escapeHtml(v.info.time) + '</span>' +
+          '</div>';
+      });
+    }
+
+    if (!html) html = '<p style="text-align:center;color:#666">अभी कोई data नहीं है।</p>';
+    historyContent.innerHTML = html;
+
+    // Bind clicks on user-card
+    historyContent.querySelectorAll('.user-card').forEach(el => {
+      el.onclick = () => showUserDetail(el.dataset.name);
     });
-    html += '</div>';
+  }
 
-    list.slice(0, 60).forEach((h, i) => {
+  function renderTests(list) {
+    const tests = list.filter(h => h.type === 'test');
+    if (tests.length === 0) {
+      historyContent.innerHTML = '<p style="text-align:center;color:#666">अभी कोई test नहीं दिया गया।</p>';
+      return;
+    }
+
+    const avgPct = Math.round(tests.reduce((s, h) => s + h.pct, 0) / tests.length);
+    let html = '<div class="history-summary">📝 Total Tests: ' + tests.length + ' | औसत स्कोर: ' + avgPct + '%</div>';
+
+    tests.slice(0, 100).forEach((h, i) => {
+      const d = h.device || {};
       html += '<div class="history-item">' +
-        '<b>' + (i + 1) + '.</b> 👤 <b>' + (h.name || 'अज्ञात') + '</b> — ' + h.chapter + '<br>' +
+        '<b>' + (i + 1) + '.</b> 👤 <b>' + escapeHtml(h.name || 'अज्ञात') + '</b> — ' + escapeHtml(h.chapter) + '<br>' +
         'स्कोर: <b>' + h.score + '/' + h.total + '</b> (' + h.pct + '%) | गलत: ' + h.wrong + ' | छोड़े: ' + h.unattempted + '<br>' +
-        '<span style="color:#888;font-size:12px">' + h.time + '</span>' +
-      '</div>';
+        '🌐 IP: ' + escapeHtml(h.ip || '-') + ' | 🔑 Hash: ' + escapeHtml(h.deviceHash || '-') + '<br>' +
+        '📱 ' + escapeHtml(d.screen || '-') + ' | ' + escapeHtml(d.platform || '-') + ' | ' + escapeHtml(d.tz || '-') + '<br>' +
+        '<span style="color:#888;font-size:12px">🕒 ' + escapeHtml(h.time) + '</span>' +
+        '</div>';
     });
 
     historyContent.innerHTML = html;
   }
 
+  function showUserDetail(name) {
+    const list = loadHistory();
+    const tests = list.filter(h => h.type === 'test' && h.name === name);
+
+    if (tests.length === 0) {
+      userDetailContent.innerHTML = '<p style="color:#666;text-align:center">कोई test नहीं मिला।</p>';
+      userDetailTitle.textContent = '👤 ' + name;
+      userDetailModal.classList.remove('hidden');
+      return;
+    }
+
+    userDetailTitle.textContent = '👤 ' + name;
+
+    const devices = new Set();
+    const ips = new Set();
+    tests.forEach(t => {
+      if (t.deviceHash) devices.add(t.deviceHash);
+      if (t.ip) ips.add(t.ip);
+    });
+    const total = tests.length;
+    const avg = Math.round(tests.reduce((s, h) => s + h.pct, 0) / total);
+    const best = Math.max(...tests.map(t => t.pct));
+
+    let html = '<div class="history-summary">📊 कुल Tests: ' + total + ' | औसत: ' + avg + '% | बेस्ट: ' + best + '%</div>';
+    html += '<div class="device-info"><b>🔑 Devices:</b> ' + devices.size +
+            ' &nbsp; <b>🌐 IPs:</b> ' + Array.from(ips).join(', ') + '</div>';
+
+    tests.forEach((t, i) => {
+      const d = t.device || {};
+      html += '<div class="history-item" style="margin-top:8px">' +
+        '<b>' + (i + 1) + '.</b> ' + escapeHtml(t.chapter) + '<br>' +
+        'स्कोर: <b>' + t.score + '/' + t.total + '</b> (' + t.pct + '%) | गलत: ' + t.wrong + ' | छोड़े: ' + t.unattempted + '<br>' +
+        '🌐 IP: ' + escapeHtml(t.ip || '-') + ' | 🔑 Hash: ' + escapeHtml(t.deviceHash || '-') + '<br>' +
+        '📱 Screen: ' + escapeHtml(d.screen || '-') + ' | Platform: ' + escapeHtml(d.platform || '-') + ' | Lang: ' + escapeHtml(d.lang || '-') + ' | TZ: ' + escapeHtml(d.tz || '-') + '<br>' +
+        '<span style="color:#888;font-size:12px">🕒 ' + escapeHtml(t.time) + '</span>' +
+        '</div>';
+    });
+
+    userDetailContent.innerHTML = html;
+    userDetailModal.classList.remove('hidden');
+  }
+
+  closeUserDetail.onclick = () => userDetailModal.classList.add('hidden');
+  userDetailModal.onclick = e => { if (e.target === userDetailModal) userDetailModal.classList.add('hidden'); };
+
+  function escapeHtml(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
   /* ===== Init ===== */
   studentName = getSavedName();
   buildHome();
+  registerVisitor();
 })();
 </script>
 </body>
