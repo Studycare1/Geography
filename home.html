@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyCare — 12th Geography (BSEB) Test</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 18px 14px;
+    color: #222;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    background: rgba(255,255,255,0.96);
+    border-radius: 20px;
+    padding: 22px 18px 18px;
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+    margin-bottom: 18px;
+    animation: pop 0.4s ease;
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    color: #764ba2;
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .hero p {
+    color: #666;
+    font-size: 14px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: #f4f1ff;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #764ba2;
+    font-weight: 600;
+  }
+
+  .part {
+    background: rgba(255,255,255,0.96);
+    border-radius: 20px;
+    padding: 16px 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    margin-bottom: 18px;
+    animation: pop 0.5s ease;
+  }
+
+  .part-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #764ba2, #a86ad6);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .part-title.b {
+    background: linear-gradient(90deg, #1e88e5, #26c6da);
+  }
+
+  .chapter-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .chapter-btn {
+    padding: 13px 14px;
+    background: #f8f6ff;
+    border: 2px solid #e6ddff;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 15px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  .chapter-btn:hover {
+    background: #efe6ff;
+    border-color: #764ba2;
+    transform: translateX(4px);
+  }
+
+  .chapter-btn:active { transform: scale(0.98); }
+
+  .chapter-btn .count {
+    background: #764ba2;
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .part.b .chapter-btn:hover {
+    border-color: #1e88e5;
+    background: #e3f2fd;
+  }
+
+  .part.b .chapter-btn .count {
+    background: #1e88e5;
+  }
+
+  /* Quiz Screen */
+  #quiz-screen, #result-screen {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+    animation: pop 0.4s ease;
+  }
+
+  .progress {
+    text-align: center;
+    color: #764ba2;
+    font-size: 14px;
+    font-weight: 700;
+    background: #f4f1ff;
+    padding: 8px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: #2c2c2c;
+  }
+
+  .option {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    background: #f8f8fb;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .option:hover {
+    border-color: #764ba2;
+    background: #f4f1ff;
+  }
+
+  .option.selected {
+    border-color: #764ba2;
+    background: #ece5ff;
+    font-weight: 600;
+  }
+
+  .nav-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    min-width: 100px;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary { background: #764ba2; color: #fff; }
+  .btn-primary:hover { background: #5e3a8c; }
+
+  .btn-secondary { background: #e8e8e8; color: #333; }
+  .btn-secondary:hover { background: #d0d0d0; }
+
+  .btn-success { background: #2ecc71; color: #fff; }
+  .btn-success:hover { background: #27ae60; }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .score-box { text-align: center; padding: 10px 0; }
+
+  .score-box h2 {
+    color: #764ba2;
+    font-size: 36px;
+    margin-bottom: 6px;
+  }
+
+  .score-box p {
+    font-size: 18px;
+    color: #444;
+    margin: 8px 0;
+  }
+
+  .hidden { display: none !important; }
+
+  .loading {
+    text-align: center;
+    padding: 30px;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .error-box {
+    background: #e74c3c;
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>📚 StudyCare</h1>
+    <p>12th Geography (BSEB) — Chapterwise MCQ Test</p>
+    <div class="stats">
+      <div class="stat" id="totalQ">प्रश्न: —</div>
+      <div class="stat" id="totalCh">अध्याय: —</div>
+    </div>
+  </div>
+
+  <div id="errorBox"></div>
+
+  <!-- Home Screen -->
+  <div id="home-screen">
+    <div class="loading" id="loading">प्रश्न लोड हो रहे हैं...</div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quiz-screen" class="hidden">
+    <div class="progress" id="progress"></div>
+    <div class="question-text" id="questionText"></div>
+    <div id="optionsBox"></div>
+    <div class="nav-btns">
+      <button class="btn btn-secondary" id="prevBtn">⬅️ पिछला</button>
+      <button class="btn btn-primary" id="nextBtn">अगला ➡️</button>
+      <button class="btn btn-success" id="submitBtn">✅ Submit</button>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="result-screen" class="hidden">
+    <div class="score-box">
+      <h2 id="scoreText"></h2>
+      <p id="scoreSubtext"></p>
+      <div class="nav-btns" style="margin-top:20px">
+        <button class="btn btn-primary" id="retryBtn">🔄 फिर से करें</button>
+        <button class="btn btn-secondary" id="homeBtn">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+window.onerror = function(msg, url, line, col) {
+  document.getElementById('errorBox').innerHTML =
+    '<div class="error-box">JS ERROR: ' + msg + ' (line ' + line + ':' + col + ')</div>';
+};
+</script>
+
+<script src="app.js"></script>
+
+<script>
+(function () {
+  const homeScreen   = document.getElementById('home-screen');
+  const quizScreen   = document.getElementById('quiz-screen');
+  const resultScreen = document.getElementById('result-screen');
+  const loading      = document.getElementById('loading');
+  const questionText = document.getElementById('questionText');
+  const optionsBox   = document.getElementById('optionsBox');
+  const progress     = document.getElementById('progress');
+  const prevBtn      = document.getElementById('prevBtn');
+  const nextBtn      = document.getElementById('nextBtn');
+  const submitBtn    = document.getElementById('submitBtn');
+  const retryBtn     = document.getElementById('retryBtn');
+  const homeBtn      = document.getElementById('homeBtn');
+
+  let currentChapter = null;
+  let filteredQuestions = [];
+  let currentIndex = 0;
+  let userAnswers = [];
+
+  function normalize(str) {
+    return (str || '').toLowerCase().trim();
+  }
+
+  function buildHome() {
+    if (typeof questions === 'undefined' || !Array.isArray(questions)) {
+      loading.innerHTML = '❌ app.js से प्रश्न लोड नहीं हुए।';
+      return;
+    }
+
+    if (questions.length === 0) {
+      loading.innerHTML = '❌ कोई प्रश्न नहीं मिला।';
+      return;
+    }
+
+    loading.classList.add('hidden');
+
+    // Group chapters
+    const chapters = [];
+    questions.forEach(q => {
+      if (!chapters.includes(q.chapter)) chapters.push(q.chapter);
+    });
+
+    const partA = chapters.filter(ch => !normalize(ch).startsWith('भाग b'));
+    const partB = chapters.filter(ch => normalize(ch).startsWith('भाग b'));
+
+    // Stats
+    document.getElementById('totalQ').textContent = 'प्रश्न: ' + questions.length;
+    document.getElementById('totalCh').textContent = 'अध्याय: ' + chapters.length;
+
+    // Build UI
+    homeScreen.innerHTML = '';
+
+    if (partA.length > 0) {
+      homeScreen.appendChild(makePart('📗 भाग A — मानव भूगोल के मूलभूत सिद्धांत', partA, false));
+    }
+    if (partB.length > 0) {
+      homeScreen.appendChild(makePart('📘 भाग B — भारत लोग और अर्थव्यवस्था', partB, true));
+    }
+  }
+
+  function makePart(title, chapters, isPartB) {
+    const div = document.createElement('div');
+    div.className = 'part' + (isPartB ? ' b' : '');
+
+    const h = document.createElement('div');
+    h.className = 'part-title' + (isPartB ? ' b' : '');
+    h.textContent = title;
+    div.appendChild(h);
+
+    const list = document.createElement('div');
+    list.className = 'chapter-list';
+
+    chapters.forEach(ch => {
+      const count = questions.filter(q => q.chapter === ch).length;
+      const btn = document.createElement('button');
+      btn.className = 'chapter-btn';
+      btn.innerHTML = '<span>' + ch + '</span><span class="count">' + count + ' प्रश्न</span>';
+      btn.onclick = () => startQuiz(ch);
+      list.appendChild(btn);
+    });
+
+    div.appendChild(list);
+    return div;
+  }
+
+  function startQuiz(chapter) {
+    currentChapter = chapter;
+    filteredQuestions = questions.filter(q => q.chapter === chapter);
+    currentIndex = 0;
+    userAnswers = new Array(filteredQuestions.length).fill(null);
+
+    homeScreen.classList.add('hidden');
+    resultScreen.classList.add('hidden');
+    quizScreen.classList.remove('hidden');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = filteredQuestions[currentIndex];
+    progress.textContent = 'प्रश्न ' + (currentIndex + 1) + ' / ' + filteredQuestions.length;
+    questionText.textContent = q.question;
+    optionsBox.innerHTML = '';
+
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.textContent = String.fromCharCode(65 + i) + '. ' + opt;
+      if (userAnswers[currentIndex] === i) btn.classList.add('selected');
+      btn.onclick = () => {
+        userAnswers[currentIndex] = i;
+        renderQuestion();
+      };
+      optionsBox.appendChild(btn);
+    });
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === filteredQuestions.length - 1;
+  }
+
+  prevBtn.onclick = () => {
+    if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+  };
+
+  nextBtn.onclick = () => {
+    if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+  };
+
+  submitBtn.onclick = () => {
+    let score = 0;
+    filteredQuestions.forEach((q, i) => {
+      if (userAnswers[i] === q.answer) score++;
+    });
+
+    quizScreen.classList.add('hidden');
+    resultScreen.classList.remove('hidden');
+
+    document.getElementById('scoreText').textContent = score + ' / ' + filteredQuestions.length;
+    const pct = Math.round((score / filteredQuestions.length) * 100);
+    document.getElementById('scoreSubtext').textContent = 'आपका स्कोर: ' + pct + '%';
+  };
+
+  retryBtn.onclick = () => startQuiz(currentChapter);
+
+  homeBtn.onclick = () => {
+    resultScreen.classList.add('hidden');
+    quizScreen.classList.add('hidden');
+    homeScreen.classList.remove('hidden');
+    buildHome();
+  };
+
+  buildHome();
+})();
+</script>
+</body>
+</html>
