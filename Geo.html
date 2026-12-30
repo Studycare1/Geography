@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StudyCare — 12th Geography (BSEB) Test</title>
+<script src="https://openfpcdn.io/fingerprintjs/v5/iife.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -167,11 +168,6 @@
   }
   .history-item b { color: #764ba2; }
 
-  .clickable {
-    cursor: pointer; transition: transform 0.12s, background 0.2s;
-  }
-  .clickable:hover { background: #efe6ff; transform: translateY(-1px); }
-
   .user-card {
     background: #f8f6ff; border: 1px solid #e6ddff; border-radius: 12px;
     padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
@@ -186,7 +182,7 @@
   .device-info {
     background: #eef7ff; border: 1px solid #cde4fa; border-radius: 8px;
     padding: 8px 10px; margin-top: 6px; font-size: 12px; color: #1565c0;
-    word-break: break-all; line-height: 1.5;
+    word-break: break-all; line-height: 1.6;
   }
 
   .name-modal-btns { display: flex; gap: 10px; margin-top: 4px; }
@@ -332,7 +328,7 @@ window.onerror = function(msg, url, line, col) {
   let studentName = '';
   let quizStarted = false;
 
-  const HISTORY_KEY = 'studycare_history_v2';
+  const HISTORY_KEY = 'studycare_history_v3';
   const NAME_KEY    = 'studycare_name_v1';
   const HISTORY_PASS = '@1234';
 
@@ -354,7 +350,7 @@ window.onerror = function(msg, url, line, col) {
     saveHistory(list);
   }
 
-  /* ===== Device Info (IP + model + hash) ===== */
+  /* ===== Helpers ===== */
   function simpleHash(str) {
     let h = 0;
     for (let i = 0; i < str.length; i++) {
@@ -365,29 +361,17 @@ window.onerror = function(msg, url, line, col) {
   }
 
   function detectDeviceModel(ua) {
-    // Android: SM-A125F, Redmi Note 9, etc.
     let m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/i);
     if (m) return m[1].trim();
-
-    // iPhone
     m = ua.match(/iPhone\s*OS\s*([\d_]+)/i);
     if (m) return 'iPhone (iOS ' + m[1].replace(/_/g, '.') + ')';
-
-    // iPad
     m = ua.match(/iPad[^;]*;\s*CPU\s*OS\s*([\d_]+)/i);
     if (m) return 'iPad (iOS ' + m[1].replace(/_/g, '.') + ')';
-
-    // Windows
     if (/Windows NT 10/.test(ua)) return 'Windows 10/11 PC';
     if (/Windows NT 6\.3/.test(ua)) return 'Windows 8.1 PC';
     if (/Windows NT 6\.1/.test(ua)) return 'Windows 7 PC';
-
-    // Mac
     if (/Macintosh/.test(ua)) return 'Mac';
-
-    // Linux
     if (/Linux/.test(ua) && !/Android/.test(ua)) return 'Linux PC';
-
     return 'Unknown Device';
   }
 
@@ -412,6 +396,7 @@ window.onerror = function(msg, url, line, col) {
     return 'Unknown Browser';
   }
 
+  /* ===== FingerprintJS + IP + device info ===== */
   function getDeviceInfo() {
     if (deviceInfoCache) return Promise.resolve(deviceInfoCache);
 
@@ -420,28 +405,40 @@ window.onerror = function(msg, url, line, col) {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     const lang = navigator.language || '';
     const platform = navigator.platform || '';
-
     const model = detectDeviceModel(ua);
     const os = detectOS(ua);
     const browser = detectBrowser(ua);
 
-    // stable fingerprint: model + OS + browser + screen + tz
-    const hashBase = model + '|' + os + '|' + browser + '|' + screenStr + '|' + tz;
-    const deviceHash = simpleHash(hashBase);
+    const baseHash = simpleHash(model + '|' + os + '|' + browser + '|' + screenStr + '|' + tz);
 
-    const base = { deviceHash, ua, screen: screenStr, tz, lang, platform, model, os, browser, at: new Date().toISOString() };
+    const fpPromise = (typeof FingerprintJS !== 'undefined' && FingerprintJS.load)
+      ? FingerprintJS.load().then(fp => fp.get()).then(res => res.visitorId).catch(() => null)
+      : Promise.resolve(null);
 
-    return fetch('https://api.ipify.org?format=json')
-      .then(r => r.json())
-      .then(d => { deviceInfoCache = Object.assign({ ip: d.ip || 'unknown' }, base); return deviceInfoCache; })
-      .catch(() => { deviceInfoCache = Object.assign({ ip: 'unknown' }, base); return deviceInfoCache; });
+    const ipPromise = fetch('https://api.ipify.org?format=json')
+      .then(r => r.json()).then(d => d.ip || 'unknown').catch(() => 'unknown');
+
+    return Promise.all([fpPromise, ipPromise]).then(([fpId, ip]) => {
+      const fp = fpId || '';
+      const composite = fp ? (fp + '_' + baseHash) : baseHash;
+      deviceInfoCache = {
+        ip: ip || 'unknown',
+        fpVisitorId: fp || 'not-available',
+        deviceHash: composite,
+        backupHash: baseHash,
+        ua, screen: screenStr, tz, lang, platform,
+        model, os, browser,
+        at: new Date().toISOString()
+      };
+      return deviceInfoCache;
+    });
   }
 
   /* ===== Visitor registration (ek device ek baar) ===== */
   function registerVisitor() {
     getDeviceInfo().then(info => {
       const list = loadHistory();
-      const exists = list.some(h => h.deviceHash === info.deviceHash);
+      const exists = list.some(h => h.type === 'visit' && h.deviceHash === info.deviceHash);
       if (!exists) {
         list.push({
           type: 'visit',
@@ -453,6 +450,8 @@ window.onerror = function(msg, url, line, col) {
           isoTime: new Date().toISOString(),
           ip: info.ip,
           deviceHash: info.deviceHash,
+          fpVisitorId: info.fpVisitorId,
+          backupHash: info.backupHash,
           device: info
         });
         if (list.length > 500) list.length = 500;
@@ -461,7 +460,7 @@ window.onerror = function(msg, url, line, col) {
     });
   }
 
-  /* ===== Render user badge ===== */
+  /* ===== User badge ===== */
   function renderUserBadge() {
     if (!studentName) { userBadgeWrap.innerHTML = ''; return; }
     userBadgeWrap.innerHTML =
@@ -677,6 +676,8 @@ window.onerror = function(msg, url, line, col) {
         isoTime: new Date().toISOString(),
         ip: info.ip,
         deviceHash: info.deviceHash,
+        fpVisitorId: info.fpVisitorId,
+        backupHash: info.backupHash,
         device: info
       });
     });
@@ -720,7 +721,6 @@ window.onerror = function(msg, url, line, col) {
 
   function renderHistory() {
     const list = loadHistory();
-
     if (currentTab === 'users') renderUsers(list);
     else renderTests(list);
   }
@@ -731,7 +731,6 @@ window.onerror = function(msg, url, line, col) {
       return;
     }
 
-    // Group by deviceHash, and separately by name for test users
     const users = {};
     const visitors = {};
 
@@ -751,24 +750,25 @@ window.onerror = function(msg, url, line, col) {
     });
 
     let html = '';
+    const userNames = Object.keys(users).sort((a, b) => users[b].tests - users[a].tests);
 
-    // Users (test-takers)
-    const userNameKeys = Object.keys(users).sort((a, b) => users[b].tests - users[a].tests);
-    if (userNameKeys.length > 0) {
-      html += '<div class="history-summary">👥 Total Users: ' + userNameKeys.length + ' | 📝 Total Tests: ' +
-              list.filter(h => h.type === 'test').length + '</div>';
+    if (userNames.length > 0) {
+      html += '<div class="history-summary">👥 Total Users: ' + userNames.length +
+              ' | 📝 Total Tests: ' + list.filter(h => h.type === 'test').length + '</div>';
       html += '<h3 style="font-size:15px;color:#764ba2;margin:10px 0 8px">👤 Users (click to view full detail)</h3>';
-      userNameKeys.forEach(name => {
+
+      userNames.forEach(name => {
         const u = users[name];
         const avg = Math.round(u.sumPct / u.tests);
+        const d = u.last.device || {};
         html += '<div class="user-card" data-name="' + escapeHtml(name) + '">' +
           '<div><div class="u-name">👤 ' + escapeHtml(name) + '</div>' +
+          '<div class="u-meta">📱 ' + escapeHtml(d.model || '-') + ' | ' + escapeHtml(d.os || '-') + '</div>' +
           '<div class="u-meta">Devices: ' + u.devices.size + ' | Last: ' + escapeHtml(u.last.time) + '</div></div>' +
           '<div class="u-stats">' + u.tests + ' tests<br><b>' + avg + '%</b> avg</div></div>';
       });
     }
 
-    // Visitors (devices)
     const visitorKeys = Object.keys(visitors);
     if (visitorKeys.length > 0) {
       html += '<h3 style="font-size:15px;color:#1565c0;margin:16px 0 8px">👣 Visitors (Devices)</h3>';
@@ -776,9 +776,11 @@ window.onerror = function(msg, url, line, col) {
         const v = visitors[key];
         const d = v.info.device || {};
         html += '<div class="history-item">' +
-          '🌐 IP: <b>' + escapeHtml(v.info.ip || 'unknown') + '</b> | Hash: <b>' + escapeHtml(v.info.deviceHash || '-') + '</b><br>' +
-          '📱 ' + escapeHtml(d.screen || '-') + ' | ' + escapeHtml(d.platform || '-') + '<br>' +
-          '🌍 TZ: ' + escapeHtml(d.tz || '-') + ' | Lang: ' + escapeHtml(d.lang || '-') + '<br>' +
+          '📱 <b>' + escapeHtml(d.model || 'Unknown') + '</b> | ' + escapeHtml(d.os || '-') + ' | ' + escapeHtml(d.browser || '-') + '<br>' +
+          '🖥 ' + escapeHtml(d.screen || '-') + ' | 🌍 ' + escapeHtml(d.tz || '-') + ' | Lang: ' + escapeHtml(d.lang || '-') + '<br>' +
+          '🌐 IP: <b>' + escapeHtml(v.info.ip || 'unknown') + '</b><br>' +
+          '🧬 FP ID: <b>' + escapeHtml((v.info.fpVisitorId || '-').slice(0, 20)) + '</b><br>' +
+          '🔑 Hash: <b>' + escapeHtml(v.info.deviceHash || '-') + '</b><br>' +
           '<span style="color:#888;font-size:12px">Visits: ' + v.visits + ' | First: ' + escapeHtml(v.info.time) + '</span>' +
           '</div>';
       });
@@ -787,7 +789,6 @@ window.onerror = function(msg, url, line, col) {
     if (!html) html = '<p style="text-align:center;color:#666">अभी कोई data नहीं है।</p>';
     historyContent.innerHTML = html;
 
-    // Bind clicks on user-card
     historyContent.querySelectorAll('.user-card').forEach(el => {
       el.onclick = () => showUserDetail(el.dataset.name);
     });
@@ -808,8 +809,10 @@ window.onerror = function(msg, url, line, col) {
       html += '<div class="history-item">' +
         '<b>' + (i + 1) + '.</b> 👤 <b>' + escapeHtml(h.name || 'अज्ञात') + '</b> — ' + escapeHtml(h.chapter) + '<br>' +
         'स्कोर: <b>' + h.score + '/' + h.total + '</b> (' + h.pct + '%) | गलत: ' + h.wrong + ' | छोड़े: ' + h.unattempted + '<br>' +
-        '🌐 IP: ' + escapeHtml(h.ip || '-') + ' | 🔑 Hash: ' + escapeHtml(h.deviceHash || '-') + '<br>' +
-        '📱 ' + escapeHtml(d.screen || '-') + ' | ' + escapeHtml(d.platform || '-') + ' | ' + escapeHtml(d.tz || '-') + '<br>' +
+        '📱 ' + escapeHtml(d.model || '-') + ' | ' + escapeHtml(d.os || '-') + ' | ' + escapeHtml(d.browser || '-') + '<br>' +
+        '🌐 IP: ' + escapeHtml(h.ip || '-') + '<br>' +
+        '🧬 FP ID: ' + escapeHtml((h.fpVisitorId || '-').slice(0, 20)) + '<br>' +
+        '🔑 Hash: ' + escapeHtml(h.deviceHash || '-') + '<br>' +
         '<span style="color:#888;font-size:12px">🕒 ' + escapeHtml(h.time) + '</span>' +
         '</div>';
     });
@@ -821,14 +824,13 @@ window.onerror = function(msg, url, line, col) {
     const list = loadHistory();
     const tests = list.filter(h => h.type === 'test' && h.name === name);
 
+    userDetailTitle.textContent = '👤 ' + name;
+
     if (tests.length === 0) {
       userDetailContent.innerHTML = '<p style="color:#666;text-align:center">कोई test नहीं मिला।</p>';
-      userDetailTitle.textContent = '👤 ' + name;
       userDetailModal.classList.remove('hidden');
       return;
     }
-
-    userDetailTitle.textContent = '👤 ' + name;
 
     const devices = new Set();
     const ips = new Set();
@@ -842,15 +844,17 @@ window.onerror = function(msg, url, line, col) {
 
     let html = '<div class="history-summary">📊 कुल Tests: ' + total + ' | औसत: ' + avg + '% | बेस्ट: ' + best + '%</div>';
     html += '<div class="device-info"><b>🔑 Devices:</b> ' + devices.size +
-            ' &nbsp; <b>🌐 IPs:</b> ' + Array.from(ips).join(', ') + '</div>';
+            '<br><b>🌐 IPs:</b> ' + Array.from(ips).join(', ') + '</div>';
 
     tests.forEach((t, i) => {
       const d = t.device || {};
       html += '<div class="history-item" style="margin-top:8px">' +
         '<b>' + (i + 1) + '.</b> ' + escapeHtml(t.chapter) + '<br>' +
         'स्कोर: <b>' + t.score + '/' + t.total + '</b> (' + t.pct + '%) | गलत: ' + t.wrong + ' | छोड़े: ' + t.unattempted + '<br>' +
-        '🌐 IP: ' + escapeHtml(t.ip || '-') + ' | 🔑 Hash: ' + escapeHtml(t.deviceHash || '-') + '<br>' +
-        '📱 Screen: ' + escapeHtml(d.screen || '-') + ' | Platform: ' + escapeHtml(d.platform || '-') + ' | Lang: ' + escapeHtml(d.lang || '-') + ' | TZ: ' + escapeHtml(d.tz || '-') + '<br>' +
+        '📱 ' + escapeHtml(d.model || '-') + ' | ' + escapeHtml(d.os || '-') + ' | ' + escapeHtml(d.browser || '-') + ' | Screen ' + escapeHtml(d.screen || '-') + '<br>' +
+        '🌐 IP: ' + escapeHtml(t.ip || '-') + '<br>' +
+        '🧬 FP ID: ' + escapeHtml(t.fpVisitorId || '-') + '<br>' +
+        '🔑 Hash: ' + escapeHtml(t.deviceHash || '-') + '<br>' +
         '<span style="color:#888;font-size:12px">🕒 ' + escapeHtml(t.time) + '</span>' +
         '</div>';
     });
