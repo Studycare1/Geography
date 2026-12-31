@@ -1,53 +1,186 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudyCare Admin Panel</title>
-<script type="module" src="sc_firebase.js"></script>
+<title>Admin Dashboard — Studycare</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; margin: 0; padding: 16px; }
-  .container { max-width: 1000px; margin: 0 auto; }
-  h1 { color: #6a1b9a; }
-  .login-box { background: #fff; padding: 30px; border-radius: 12px; max-width: 400px; margin: 60px auto; text-align: center; }
-  .login-box input { width: 100%; padding: 12px; font-size: 16px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
-  .login-box button { width: 100%; padding: 12px; background: #6a1b9a; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
-  .dashboard { display: none; }
-  .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
-  .subject-card { background: #fff; padding: 16px; border-radius: 10px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
-  .subject-card:hover { border-color: #6a1b9a; transform: translateY(-2px); }
-  .subject-card .emoji { font-size: 32px; }
-  .subject-card .name { font-size: 14px; font-weight: bold; margin: 6px 0; }
-  .subject-card .stats { font-size: 12px; color: #666; }
-  .tabs { display: flex; gap: 8px; margin: 20px 0; }
-  .tab { padding: 10px 20px; background: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .tab.active { background: #6a1b9a; color: #fff; }
-  .content { background: #fff; padding: 16px; border-radius: 10px; min-height: 200px; }
-  .item { border-bottom: 1px solid #eee; padding: 12px 0; cursor: pointer; }
-  .item:hover { background: #fafafa; }
-  .back-btn { padding: 8px 16px; background: #6a1b9a; color: #fff; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 10px; }
-  .chat-box { max-height: 400px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; border-radius: 8px; margin: 10px 0; }
-  .chat-msg { padding: 8px 12px; margin: 4px 0; border-radius: 8px; max-width: 70%; }
-  .chat-msg.admin { background: #6a1b9a; color: #fff; margin-left: auto; }
-  .chat-msg.user { background: #e0e0e0; }
-  .chat-input { display: flex; gap: 8px; margin-top: 10px; }
-  .chat-input input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
-  .chat-input button { padding: 10px 20px; background: #6a1b9a; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+  .card { background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .btn { padding: 8px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: .2s; }
+  .btn-blue { background: #2563eb; color: #fff; }
+  .btn-blue:hover { background: #1d4ed8; }
+  .btn-gray { background: #e2e8f0; color: #334155; }
+  .btn-gray:hover { background: #cbd5e1; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; position: sticky; top: 0; }
+  tr:hover { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-visit { background: #dbeafe; color: #1d4ed8; }
+  .badge-score { background: #dcfce7; color: #15803d; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 50; }
+  .modal-box { background: #fff; border-radius: 20px; max-width: 600px; width: 92%; padding: 24px; max-height: 85vh; overflow-y: auto; }
+  .kv { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+  .kv b { min-width: 110px; color: #475569; }
+  .kv span { color: #0f172a; word-break: break-all; }
 </style>
 </head>
-<body>
-<div class="container">
-  <div id="loginBox" class="login-box">
-    <h1>🔐 Admin Login</h1>
-    <input type="password" id="passInput" placeholder="Password (@1234)">
-    <button onclick="login()">Login</button>
+<body class="bg-slate-100 min-h-screen p-4 md:p-8 font-sans">
+
+<div class="max-w-7xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-blue-700">📊 Admin Dashboard</h1>
+      <p class="text-sm text-slate-500">Studycare Geography — Visitor & Score Tracker</p>
+    </div>
+    <button class="btn btn-gray" onclick="loadData()">🔄 Refresh</button>
   </div>
 
-  <div id="dashboard" class="dashboard">
-    <h1>📊 StudyCare Admin Panel</h1>
-    <div id="subjectView"></div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="card p-4">
+      <div class="text-xs text-slate-500 font-bold uppercase">Total Rows</div>
+      <div class="text-2xl font-extrabold text-blue-700" id="stat-total">0</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-500 font-bold uppercase">Visits</div>
+      <div class="text-2xl font-extrabold text-indigo-600" id="stat-visits">0</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-500 font-bold uppercase">Scores</div>
+      <div class="text-2xl font-extrabold text-emerald-600" id="stat-scores">0</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-500 font-bold uppercase">Avg %</div>
+      <div class="text-2xl font-extrabold text-amber-600" id="stat-avg">0%</div>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-6">
+    <input type="text" id="search" placeholder="🔍 Search by name, chapter, browser..."
+      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-sm">
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="overflow-x-auto max-h-[70vh] overflow-y-auto">
+      <table id="data-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Name</th>
+            <th>Chapter</th>
+            <th>Score</th>
+            <th>%</th>
+            <th>Device</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="7" class="text-center py-8 text-slate-400">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
-<script type="module" src="admin.js"></script>
+
+<!-- Detail Modal -->
+<div id="detail-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-extrabold text-blue-700">👤 Visitor Details</h3>
+      <button onclick="closeModal()" class="btn btn-gray">✕ Close</button>
+    </div>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<script>
+const SHEET_URL = 'SHEET_URL_HERE'; // <-- paste your Apps Script URL
+let allRows = [];
+let headers = [];
+
+async function loadData() {
+  document.getElementById('tbody').innerHTML =
+    '<tr><td colspan="7" class="text-center py-8 text-slate-400">Loading...</td></tr>';
+  try {
+    const res = await fetch(SHEET_URL);
+    const json = await res.json();
+    const rows = json.data || [];
+    if (rows.length < 2) {
+      document.getElementById('tbody').innerHTML =
+        '<tr><td colspan="7" class="text-center py-8 text-slate-400">No data yet</td></tr>';
+      return;
+    }
+    headers = rows[0];
+    allRows = rows.slice(1).reverse(); // newest first
+    renderStats();
+    renderTable(allRows);
+  } catch (e) {
+    document.getElementById('tbody').innerHTML =
+      '<tr><td colspan="7" class="text-center py-8 text-red-500">Error: ' + e.message + '</td></tr>';
+  }
+}
+
+function renderStats() {
+  const visits = allRows.filter(r => r[2] === '--- VISIT ---').length;
+  const scores = allRows.filter(r => r[2] !== '--- VISIT ---').length;
+  const scoreRows = allRows.filter(r => r[2] !== '--- VISIT ---' && !isNaN(r[5]));
+  const avg = scoreRows.length ? Math.round(scoreRows.reduce((s,r)=>s+Number(r[5]),0)/scoreRows.length) : 0;
+  document.getElementById('stat-total').textContent = allRows.length;
+  document.getElementById('stat-visits').textContent = visits;
+  document.getElementById('stat-scores').textContent = scores;
+  document.getElementById('stat-avg').textContent = avg + '%';
+}
+
+function renderTable(rows) {
+  const tb = document.getElementById('tbody');
+  if (!rows.length) {
+    tb.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-slate-400">No data</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.map((r, i) => {
+    const ts = r[0] ? new Date(r[0]).toLocaleString() : '';
+    const isVisit = r[2] === '--- VISIT ---';
+    const badge = isVisit ? '<span class="badge badge-visit">VISIT</span>'
+                          : '<span class="badge badge-score">SCORE</span>';
+    return `<tr>
+      <td>${ts}</td>
+      <td>${r[1] || '-'}</td>
+      <td>${isVisit ? badge : (r[2] || '-')}</td>
+      <td>${isVisit ? '-' : (r[3] || 0) + '/' + (r[4] || 0)}</td>
+      <td>${isVisit ? '-' : (r[5] || 0) + '%'}</td>
+      <td>${r[7] || '-'} · ${r[8] || '-'}</td>
+      <td><button class="btn btn-blue" onclick="showDetail(${i})">View</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function showDetail(i) {
+  const r = allRows[i];
+  const c = document.getElementById('detail-content');
+  const pairs = headers.map((h, idx) => ({ k: h, v: r[idx] }));
+  c.innerHTML = pairs.map(p =>
+    `<div class="kv"><b>${p.k}</b><span>${p.v || '-'}</span></div>`
+  ).join('');
+  document.getElementById('detail-modal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('detail-modal').classList.add('hidden');
+}
+
+document.getElementById('search').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  const filtered = allRows.filter(r =>
+    (r[1]||'').toLowerCase().includes(q) ||
+    (r[2]||'').toLowerCase().includes(q) ||
+    (r[7]||'').toLowerCase().includes(q) ||
+    (r[8]||'').toLowerCase().includes(q)
+  );
+  renderTable(filtered);
+});
+
+loadData();
+</script>
 </body>
 </html>
