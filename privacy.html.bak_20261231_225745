@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Studycare Geography</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8 font-sans">
+<div class="max-w-3xl mx-auto bg-white rounded-2xl shadow p-6 md:p-10">
+<h1 class="text-2xl font-extrabold text-blue-700 mb-2">Privacy Policy</h1>
+<p class="text-sm text-slate-500 mb-6">Last updated: 2026 | DPDP Act 2023 compliant</p>
+
+<h2 class="font-bold text-lg mt-6 mb-2">1. Who Collects Your Data</h2>
+<p>Studycare Geography collects your information to provide test scores, progress tracking, and a better learning experience.</p>
+
+<h2 class="font-bold text-lg mt-6 mb-2">2. What Data Is Collected</h2>
+<ul class="list-disc pl-6 space-y-1">
+<li><b>Your input:</b> Name</li>
+<li><b>Test data:</b> Chapter, Score, Total questions, Percentage, Time</li>
+<li><b>Device info:</b> Screen size, Browser, OS, Language, Battery level (if available)</li>
+<li><b>Technical data:</b> IP address (from server logs), Referrer URL, User-Agent</li>
+</ul>
+<p class="mt-2 text-sm text-slate-600">We do <b>not</b> collect phone number, IMEI, SIM info, or exact location.</p>
+
+<h2 class="font-bold text-lg mt-6 mb-2">3. Purpose of Data</h2>
+<ul class="list-disc pl-6 space-y-1">
+<li>Record your score and progress</li>
+<li>Generate reports for teachers/admins</li>
+<li>Improve service and fix technical issues</li>
+</ul>
+
+<h2 class="font-bold text-lg mt-6 mb-2">4. Your Rights under DPDP Act 2023</h2>
+<ul class="list-disc pl-6 space-y-1">
+<li><b>Right to withdraw consent</b></li>
+<li><b>Right to access your data</b></li>
+<li><b>Right to correction</b></li>
+<li><b>Right to erasure</b></li>
+<li><b>Right to complain (Data Protection Board of India)</b></li>
+</ul>
+
+<h2 class="font-bold text-lg mt-6 mb-2">5. Data Security</h2>
+<p>Your data is stored in <b>Google Sheets (private, accessible only to Studycare)</b>. No third-party advertiser or analytics tool receives your data.</p>
+
+<h2 class="font-bold text-lg mt-6 mb-2">6. Contact</h2>
+<p>For data requests/complaints: <b>studycare1@example.com</b></p>
+
+<p class="mt-8 text-sm text-slate-500 border-t pt-4">This policy is built following the principles of DPDP Act 2023.</p>
+</div>
+</body>
+</html>
