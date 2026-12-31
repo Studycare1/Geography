@@ -222,3 +222,18 @@ if (window.__scQueue && window.__scQueue.length) {
   window.__scQueue = [];
   q.forEach(([type, data]) => window.SC_QUEUE_PUSH(type, data));
 }
+
+// SC_QUEUE_PUSH — app.js ke liye wrapper
+window.SC_QUEUE_PUSH = function(type, data) {
+  if (!window.SC) return;
+  if (type === 'logUser')  return window.SC.logUser(data);
+  if (type === 'logTest')  return window.SC.logTest(data);
+  if (type === 'logVisit') return window.SC.logVisit(data);
+};
+
+// Queue flush — stub mein jama data ko Firebase pe bhejo
+if (window.__scQueue && window.__scQueue.length) {
+  const q = window.__scQueue.slice();
+  window.__scQueue = [];
+  q.forEach(([type, data]) => window.SC_QUEUE_PUSH(type, data));
+}
